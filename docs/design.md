@@ -1,0 +1,7 @@
+# Workspace design
+
+Design for native SwiftUI on macOS first. The web demo is a separate reference. Distinguish local sample projects from live T3 CLI projects throughout. Label the selected model and show a handoff in the existing transcript when it changes. Reserve child rows for explicitly requested parallel or separate work. Keep cloud-only and future provider features clearly marked until verified.
+
+Use a dark neutral shell (#18191b), slightly deeper navigation (#131416), thin seams (#303135) and ivory text. Lavender marks project orchestration and keyboard focus. Each provider has a small color and a distinct glyph plus a readable name. Active work gets a progress indicator and paused work an explicit text label. Use system sans for UI, monospaced type for diffs and timestamps, and editorial serif inside the sample lesson. The lesson belongs to an independent preview surface.
+
+Use a resizable three-pane workspace with a narrow project rail and two flexible reading panes. Align top bars at 56px and composers at the bottom. Use an 8px rhythm, generous paragraph spacing, low contrast dividers and dense controls around the reading area. No modal for ordinary routing. Inline task rows link directly to a thread. Preserve separate drafts. Collapse the rail first, then switch between project and thread on compact displays. Respect keyboard focus and reduced motion. Use a visible demo label and describe what runs locally before any credentials or paid resources are needed.

@@ -1,0 +1,13 @@
+{
+  "name": "cloudcloud",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "./script/build_and_run.sh",
+    "test": "node --test router.test.mjs cli.test.mjs test.mjs",
+    "proof": "node script/boat.mjs"
+  },
+  "engines": {"node": ">=22"}
+}
