@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -9,7 +9,7 @@ import {
   appendFileSync,
   rmdirSync,
 } from "node:fs";
-import { homedir } from "node:os";
+import { constants, homedir } from "node:os";
 import { isIPv4 } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -47,29 +47,76 @@ function remote(command) {
   if (!r.success) throw Error("Remote setup failed");
   return r.stdout.trim();
 }
-async function main(action) {
-  if (!["up", "stop", "status", "check"].includes(action))
-    throw Error("Usage: t3-boat up | stop | status | check");
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
-  if (["up", "stop"].includes(action)) {
+const ttl = 1800;
+const readyStates = ["idle", "running", "active", "ready"];
+
+// Serialize VM transitions and host pin installation, never the user's commands.
+async function lock(wait) {
+  const deadline = Date.now() + (wait ? 240000 : 0);
+  while (true) {
     try {
       mkdirSync(dir + "/busy");
-    } catch {
-      throw Error(
-        "Boat operation already in progress. If interrupted, verify with boat list before removing ~/.ssh/t3-boat/busy.",
-      );
+      break;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      if (Date.now() >= deadline)
+        throw Error(
+          "Boat operation already in progress. If interrupted, verify with boat list before removing ~/.ssh/t3-boat/busy.",
+        );
+      await sleep(200);
     }
-    process.on("exit", () => rmdirSync(dir + "/busy"));
   }
+  const release = () => {
+    process.off("exit", release);
+    rmdirSync(dir + "/busy");
+  };
+  process.once("exit", release);
+  return release;
+}
+
+function execute(command) {
+  // Pass the entire script as a single SSH argument. Never interpret it on this Mac.
+  const result = spawnSync(
+    "ssh",
+    [
+      "-T",
+      "-F",
+      dir + "/config",
+      "t3-boat",
+      "cd ~/workspace || exit 1\n" + command,
+    ],
+    { env, stdio: "inherit" },
+  );
+  if (result.error) throw result.error;
+  // A transport failure may occur after execution. Never replay a command.
+  process.exitCode =
+    result.status ?? 128 + (constants.signals[result.signal] ?? 1);
+}
+
+async function main(action) {
+  const command = process.argv[3];
+  const automatic = action === "run";
+  if (
+    !["up", "stop", "status", "check", "run"].includes(action) ||
+    (automatic && (!command?.trim() || process.argv.length !== 4))
+  )
+    throw Error(
+      "Usage: t3-boat up | stop | status | check | run 'shell command'",
+    );
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const start = automatic || action === "up";
+  const release = start || action === "stop" ? await lock(automatic) : null;
+  let refresh = action === "up";
   if (!existsSync(dir + "/id")) {
-    if (action !== "up") throw Error("Run t3-boat up first");
+    if (!start) throw Error("Run t3-boat up first");
+    refresh = true;
     const vm = boat(
       "new",
       "--personal",
       "--type",
       "small",
       "--ttl",
-      "1800",
+      String(ttl),
       "--no-env",
       "--no-monitoring",
       "--inbound",
@@ -98,21 +145,57 @@ async function main(action) {
       throw Error("Stop pending. Check t3-boat status");
     return console.log("Boat stopped");
   }
-  if (action === "up" && s.state === "stopped") {
-    boat("resume", id, "--no-env", "--ttl", "1800");
+  if (start) {
+    for (let i = 0; i < 60 && s.state === "stopping"; i++) {
+      await sleep(2000);
+      s = info();
+    }
+  }
+  if (start && s.state === "stopped") {
+    refresh = true;
+    boat("resume", id, "--no-env", "--ttl", String(ttl));
     s = info();
   }
-  if (
-    !["idle", "running", "active", "ready"].includes(s.state) ||
-    s.network?.inbound !== "boat-only"
-  )
+  if (start) {
+    for (
+      let i = 0;
+      i < 60 &&
+      ["provisioned", "cloning", "starting", "resuming"].includes(s.state);
+      i++
+    ) {
+      refresh = true;
+      await sleep(2000);
+      s = info();
+    }
+  }
+  if (s.ttlSeconds != null && !(s.ttlSeconds > 0 && s.ttlSeconds <= ttl))
+    throw Error("Unexpected VM lifetime. Stop the workspace before resuming.");
+  if (!readyStates.includes(s.state) || s.network?.inbound !== "boat-only")
     throw Error(
       "Workspace is " + s.state + ". Expected a running, private workspace.",
     );
   const [host, port] = s.sshEndpoint.split(":");
   if (!isIPv4(host) || !/^\d{1,5}$/.test(port) || Number(port) > 65535)
     throw Error("Invalid SSH endpoint");
-  if (action === "up") {
+  const sshConfig = `Host t3-boat
+  HostName ${host}
+  Port ${port}
+  User user
+  IdentityFile ~/.ssh/t3-boat/key
+  IdentitiesOnly yes
+  IdentityAgent none
+  ForwardAgent no
+  HostKeyAlias t3-boat
+  UserKnownHostsFile ~/.ssh/t3-boat/hosts
+  StrictHostKeyChecking yes
+  BatchMode yes
+  ConnectTimeout 10
+Host *`;
+  const cached =
+    ["key", "key.pub", "hosts", "config"].every((name) =>
+      existsSync(dir + "/" + name),
+    ) && read(dir + "/config") === sshConfig;
+  if (start && (refresh || !cached)) {
     if (!existsSync(dir + "/key"))
       run("ssh-keygen", [
         "-q",
@@ -134,23 +217,7 @@ async function main(action) {
     if (!/^ssh-ed25519 [A-Za-z0-9+/=]+( [^\r\n]*)?$/.test(pin))
       throw Error("Invalid host key");
     save(dir + "/hosts", "t3-boat " + pin);
-    save(
-      dir + "/config",
-      `Host t3-boat
-  HostName ${host}
-  Port ${port}
-  User user
-  IdentityFile ~/.ssh/t3-boat/key
-  IdentitiesOnly yes
-  IdentityAgent none
-  ForwardAgent no
-  HostKeyAlias t3-boat
-  UserKnownHostsFile ~/.ssh/t3-boat/hosts
-  StrictHostKeyChecking yes
-  BatchMode yes
-  ConnectTimeout 10
-Host *`,
-    );
+    save(dir + "/config", sshConfig);
     const include = "Include ~/.ssh/t3-boat/config";
     const old = existsSync(config) ? read(config) : "";
     if (!old.split("\n").some((line) => line.trim() === include)) {
@@ -158,6 +225,10 @@ Host *`,
         throw Error("Existing t3-boat SSH alias");
       appendFileSync(config, "\nHost *\n  " + include + "\n", { mode: 0o600 });
     }
+  }
+  if (automatic) {
+    release();
+    return execute(command);
   }
   const result = run("ssh", [
     "-T",

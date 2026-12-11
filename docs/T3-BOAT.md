@@ -8,8 +8,10 @@ Use macOS with OpenSSH, Node 22.12+, a signed-in Boat CLI and T3 Code desktop wi
 
 ```sh
 mkdir -p ~/Developer
-mkdir ~/Developer/Boat && cp boat/{boat.mjs,t3.json,AGENTS.md} ~/Developer/Boat/
+mkdir ~/Developer/Boat && cp boat/{boat.mjs,run,t3.json,AGENTS.md} ~/Developer/Boat/
 cd ~/Developer/Boat
+echo root > .scope
+echo "Personal coding workspace" > PROJECT.md
 ~/.t3/bin/t3 project add --title Boat "$PWD"
 ./boat.mjs up
 ```
@@ -22,7 +24,7 @@ In T3 desktop select **Settings → Environments → Add environment → SSH**. 
 
 Start a thread in **Boat** on the Mac. Pick your signed-in provider and try this prompt.
 
-> Run ./boat.mjs up, then use ssh t3-boat to create and test a small JavaScript function in ~/workspace. Show the test output and stop the VM when finished.
+> Use ./run to create and test a small JavaScript function in ~/workspace. Show the test output.
 
 The project includes T3 script entries for start, status and stop. You can always run the following commands from its local terminal.
 

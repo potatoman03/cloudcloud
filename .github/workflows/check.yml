@@ -11,5 +11,6 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: ./script/build-projects.sh --build-only
       - run: swift build
       - run: ./script/test-native.sh

@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Projects · Cloudcloud</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #19191b;
+      --rail: #202022;
+      --rule: #343436;
+      --text: #ececef;
+      --muted: #a4a4ac;
+      --accent: #c6b8ff;
+      --hover: #ffffff0d;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    button,
+    a,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    a {
+      cursor: pointer;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      background: none;
+      border: 0;
+    }
+    button,
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 7px;
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.12s;
+    }
+    button:hover,
+    a:hover,
+    select:hover {
+      background: var(--hover);
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      fill: none;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 22px;
+      letter-spacing: -0.6px;
+      font-weight: 590;
+    }
+    h2 {
+      font-size: 15px;
+      letter-spacing: -0.15px;
+      font-weight: 550;
+    }
+    #shell {
+      display: flex;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    aside,
+    section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    aside {
+      width: 248px;
+      flex: none;
+      background: var(--rail);
+      border-right: 1px solid var(--rule);
+    }
+    section {
+      flex: 1;
+    }
+    #worker {
+      border-left: 1px solid var(--rule);
+      background: #171719;
+      flex: 1.12;
+    }
+    header,
+    footer,
+    .tools,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      height: 56px;
+      flex: none;
+      padding: 0 17px;
+    }
+    section header {
+      border-bottom: 1px solid var(--rule);
+    }
+    header button,
+    header a,
+    .tools,
+    .sub,
+    footer {
+      color: var(--muted);
+    }
+    header a {
+      margin-left: auto;
+    }
+    .brand {
+      font-weight: 615;
+      letter-spacing: -0.4px;
+      font-size: 16px;
+    }
+    .brand svg,
+    .hero svg {
+      color: var(--accent);
+      width: 25px;
+      height: 25px;
+    }
+    .brand button {
+      margin-left: auto;
+      color: var(--text);
+    }
+    nav,
+    .feed {
+      flex: 1;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ffffff21 transparent;
+      overscroll-behavior: contain;
+    }
+    nav {
+      padding: 12px 10px;
+    }
+    nav button {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      text-align: left;
+      margin: 1px 0;
+    }
+    nav .project {
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    nav .project svg {
+      color: var(--accent);
+    }
+    nav .child {
+      font-size: 13px;
+      color: #c0bfc7;
+      position: relative;
+    }
+    nav .active {
+      background: #ffffff15;
+      color: white;
+    }
+    .cut {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .sub,
+    footer,
+    .tools {
+      font-size: 12px;
+    }
+    .eyebrow {
+      padding: 2px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 550;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid #898991;
+      flex: none;
+    }
+    .running {
+      background: #81d1b1;
+      border-color: #81d1b1;
+    }
+    .failed {
+      background: #ff978c;
+      border-color: #ff978c;
+    }
+    .waiting {
+      background: #f3c47e;
+      border-color: #f3c47e;
+    }
+    footer {
+      border-top: 1px solid var(--rule);
+    }
+    footer svg {
+      color: #98cdeb;
+    }
+    .feed {
+      padding: 30px clamp(18px, 4vw, 46px);
+      display: flex;
+      flex-direction: column;
+    }
+    .stream,
+    .composer {
+      width: 100%;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+    .stream {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      font-size: 16px;
+      line-height: 1.64;
+    }
+    .msg,
+    .brief {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .user {
+      align-self: flex-end;
+      max-width: 87%;
+      background: #343039;
+      border-radius: 17px 17px 4px 17px;
+      padding: 11px 17px;
+    }
+    .msg:not(.user) {
+      white-space: normal;
+    }
+    .msg p,
+    .msg li,
+    .msg h3 {
+      white-space: pre-wrap;
+    }
+    .msg > * + * {
+      margin-top: 12px;
+    }
+    .msg h3 {
+      font-size: 1.07em;
+      line-height: 1.4;
+      margin-bottom: 0;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .msg ul,
+    .msg ol {
+      padding-left: 1.4em;
+      margin-bottom: 0;
+    }
+    .msg > :first-child {
+      margin-top: 0;
+    }
+    .msg li + li {
+      margin-top: 4px;
+    }
+    .msg li::marker {
+      color: var(--muted);
+    }
+    .msg strong {
+      font-weight: 610;
+      color: #fafafa;
+    }
+    .msg code,
+    .msg pre {
+      font:
+        0.87em/1.6 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    }
+    .msg code {
+      background: #ffffff10;
+      color: #e4d9ff;
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+    .snippet {
+      background: #111113;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .snippet .row {
+      padding: 5px 12px;
+      background: #ffffff07;
+      color: var(--muted);
+      font-size: 12px;
+      justify-content: space-between;
+    }
+    .snippet button {
+      padding: 4px 6px;
+    }
+    .snippet pre {
+      overflow-x: auto;
+      white-space: pre;
+      tab-size: 2;
+      margin: 0;
+      padding: 13px;
+      line-height: 1.65;
+    }
+    .brand button svg {
+      width: 19px;
+      height: 19px;
+      color: var(--text);
+    }
+    .eyebrow {
+      padding: 9px 20px 1px;
+    }
+    nav {
+      padding-top: 0;
+    }
+    #shell.split .feed {
+      padding-inline: clamp(18px, 2.6vw, 38px);
+    }
+    header a,
+    header button {
+      flex: none;
+    }
+    .stream {
+      min-width: 0;
+    }
+    .hero {
+      margin: auto;
+      max-width: 490px;
+      text-align: center;
+      padding: 25px 0;
+    }
+    .hero svg {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      margin: 8px 0 18px;
+      color: var(--muted);
+    }
+    #worker .hero svg {
+      width: 28px;
+      height: 28px;
+    }
+    .inlineThread {
+      display: inline;
+      padding: 0 3px;
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .branch {
+      color: var(--muted);
+      align-self: flex-start;
+      max-width: 100%;
+      font-size: 13px;
+      padding: 4px 8px;
+    }
+    .bottom {
+      padding: 8px clamp(12px, 2vw, 24px) 20px;
+    }
+    .composer {
+      background: #29292c;
+      border: 1px solid #3e3e42;
+      border-radius: 18px;
+      box-shadow: 0 6px 22px #0002;
+      padding: 12px;
+    }
+    .composer:focus-within {
+      border-color: #686475;
+    }
+    .composer textarea {
+      display: block;
+      width: 100%;
+      resize: none;
+      outline: none;
+      font-size: 15px;
+      padding: 2px 4px;
+      max-height: 160px;
+      min-height: 42px;
+    }
+    textarea::placeholder,
+    input::placeholder {
+      color: #929299;
+    }
+    .tools {
+      margin-top: 8px;
+      gap: 6px;
+    }
+    .tools svg {
+      width: 15px;
+    }
+    .tools select {
+      max-width: 160px;
+      padding: 5px 2px;
+      border-radius: 6px;
+    }
+    .send,
+    .primary {
+      background: #e8e7eb;
+      color: #222225;
+    }
+    .send {
+      border-radius: 50%;
+      margin-left: auto;
+      padding: 8px;
+      flex: none;
+    }
+    .send:hover,
+    .primary:hover {
+      background: white;
+    }
+    .send svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2;
+    }
+    .primary {
+      font-weight: 550;
+      padding: 8px 14px;
+    }
+    .error {
+      font-size: 13px;
+      color: #ffb0a9;
+      overflow-wrap: anywhere;
+      max-height: 90px;
+      overflow: auto;
+    }
+    .error:not(:empty) {
+      padding: 8px 12px;
+    }
+    .actions {
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+    dialog {
+      width: min(430px, 94vw);
+      border: 1px solid #47474b;
+      border-radius: 20px;
+      background: #242426;
+      color: inherit;
+      padding: 25px;
+      box-shadow: 0 20px 70px #0006;
+    }
+    dialog::backdrop {
+      background: #0008;
+    }
+    label {
+      display: block;
+      margin-top: 18px;
+    }
+    dialog input,
+    dialog textarea {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: var(--bg);
+      margin-top: 6px;
+      border: 1px solid #454549;
+      border-radius: 8px;
+      resize: vertical;
+      outline-color: var(--accent);
+    }
+    #shell.fold aside,
+    #shade {
+      display: none;
+    }
+    #shade {
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      z-index: 1;
+      border-radius: 0;
+    }
+    @media (max-width: 1040px) {
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+      }
+      #shell:not(.fold) #shade {
+        display: block;
+      }
+    }
+    @media (max-width: 760px) {
+      #shell.split #main {
+        display: none;
+      }
+      section header {
+        padding: 0 10px;
+      }
+      .stream {
+        font-size: 15px;
+      }
+      .bottom {
+        padding-bottom: 12px;
+      }
+    }
+  </style>
+  <div id="shell">
+    <button id="shade" aria-label="Close navigation"></button>
+    <aside>
+      <header class="brand">
+        <i data-icon="cloud"></i>Cloudcloud<button
+          id="add"
+          aria-label="New project"
+          title="New project"
+        >
+          <i data-icon="plus"></i>
+        </button>
+      </header>
+      <div class="eyebrow">Projects</div>
+      <nav id="projects" aria-label="Project navigation"></nav>
+      <div class="error" role="status" id="network"></div>
+      <footer>
+        <i data-icon="boat"></i
+        ><span class="cut" id="boat">Connecting to Boat…</span>
+      </footer>
+    </aside>
+    <section id="main"></section>
+    <section id="worker" hidden></section>
+  </div>
+  <dialog id="create">
+    <form id="creation">
+      <h1>New project</h1>
+      <label
+        >Project name<input
+          required
+          maxlength="72"
+          name="name"
+          placeholder="Name your project"
+          autofocus
+      /></label>
+      <label
+        >Brief <span class="sub">· Optional</span
+        ><textarea
+          rows="4"
+          maxlength="8000"
+          name="brief"
+          placeholder="What should the project know?"
+        ></textarea>
+      </label>
+      <div class="error" role="alert"></div>
+      <div class="row actions">
+        <button type="button" id="cancel">Cancel</button
+        ><button class="primary">Create project</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="pane">
+    <header>
+      <button class="nav"></button>
+      <div class="cut">
+        <h2 class="cut"></h2>
+        <div class="sub cut"></div>
+      </div>
+      <a hidden title="Open in T3 Code" aria-label="Open in T3 Code"
+        ><i data-icon="external"></i
+      ></a>
+    </header>
+    <div class="feed">
+      <div class="stream"></div>
+      <div class="hero" hidden></div>
+    </div>
+    <div class="bottom">
+      <div class="error" role="status"></div>
+      <form class="composer">
+        <textarea rows="1" maxlength="32000"></textarea>
+        <div class="tools">
+          <i data-icon="branch"></i
+          ><select aria-label="Project provider">
+            <option value="auto">Auto route</option>
+            <option value="codex">Codex · GPT-6.2 Sol</option>
+            <option value="claude">Claude · Sonnet</option>
+            <option value="antigravity">Antigravity · Gemini 4 Neon</option>
+            <option value="devin">Devin · Adaptive</option></select
+          ><span class="cut"></span
+          ><button class="send" title="Send message" aria-label="Send message">
+            <i data-icon="send"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </template>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const paths = {
+      cloud:
+        "M6 18a4 4 0 0 1-1-7.9A6 6 0 0 1 16.6 9a4.6 4.6 0 1 1 1 9H6Z M8 14l4-4 4 4",
+      boat: "M3 16h18l-4 4H7z M12 3v10H4z M15 6l5 7h-5z",
+      plus: "M12 5v14M5 12h14",
+      panel: "M3 5h18v14H3z M9 5v14",
+      back: "M15 5l-7 7 7 7",
+      folder: "M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z",
+      send: "M12 20V4M5 11l7-7 7 7",
+      external: "M13 4h7v7M20 4 10 14M10 5H5v14h14v-5",
+      branch: "M5 4v6q0 4 4 4h10M14 9l5 5-5 5",
+    };
+    function icon(name) {
+      const ns = "http://www.w3.org/2000/svg",
+        svg = document.createElementNS(ns, "svg"),
+        p = document.createElementNS(ns, "path");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      p.setAttribute("d", paths[name]);
+      svg.append(p);
+      return svg;
+    }
+    function el(tag, cls = "", text = "") {
+      const n = document.createElement(tag);
+      n.className = cls;
+      n.textContent = text;
+      return n;
+    }
+    const shell = $("shell"),
+      drawer = matchMedia("(max-width:1040px)");
+    const fold = () => shell.classList.toggle("fold", drawer.matches);
+    fold();
+    drawer.onchange = fold;
+    $("shade").onclick = () => shell.classList.add("fold");
+    let projects = [],
+      selected = "",
+      child = "",
+      stateVersion = "",
+      polling = false,
+      refreshAgain = false;
+    const drafts = new Map(),
+      pending = new Set(),
+      errors = new Map(),
+      providers = new Map();
+    async function api(url, body) {
+      const res = await fetch(url, {
+        headers: {
+          "X-Projects": "1",
+          ...(body ? { "Content-Type": "application/json" } : {}),
+        },
+        method: body ? "POST" : "GET",
+        body: body ? JSON.stringify(body) : undefined,
+        cache: "no-store",
+        signal: AbortSignal.timeout(body ? 120000 : 15000),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || data.error)
+        throw Error(
+          data?.error || "Could not reach Projects. Check the local server.",
+        );
+      return data;
+    }
+    function choose(project, id = "") {
+      selected = project;
+      child = id;
+      if (drawer.matches) shell.classList.add("fold");
+      render();
+      refresh();
+    }
+    function providerName(id) {
+      const name = String(id || "").replace(/^acpRegistry[_:-]/i, "");
+      const labels = new Map([
+        ["devin", "Devin"],
+        ["claude", "Claude Code"],
+        ["claudecode", "Claude Code"],
+        ["antigravity", "Antigravity"],
+        ["googleantigravity", "Antigravity"],
+        ["codex", "Codex"],
+        ["opencode", "OpenCode"],
+      ]);
+      return labels.get(name.toLowerCase().replace(/[ _-]/g, "")) || name;
+    }
+    function status(value) {
+      return /active|running|working|streaming/i.test(value)
+        ? "running"
+        : /fail|error/i.test(value)
+          ? "failed"
+          : /wait|pending|blocked/i.test(value)
+            ? "waiting"
+            : "";
+    }
+    function sidebar() {
+      const nav = $("projects"),
+        scroll = nav.scrollTop;
+      nav.replaceChildren();
+      for (const p of projects) {
+        const active = p.id === selected;
+        const row = el(
+          "button",
+          "project" + (active && !child ? " active" : ""),
+        );
+        row.append(icon("folder"), el("span", "cut", p.name));
+        row.title = p.name;
+        row.onclick = () => choose(p.id);
+        nav.append(row);
+        if (!active) continue;
+        const all = p.threads.filter((t) => t.id !== p.mainId);
+        const seen = new Set();
+        function add(t, depth) {
+          if (seen.has(t.id)) return;
+          seen.add(t.id);
+          const b = el("button", "child" + (t.id === child ? " active" : ""));
+          b.style.paddingLeft = 24 + Math.min(depth, 5) * 12 + "px";
+          b.append(
+            el("span", "dot " + status(t.status)),
+            el("span", "cut", t.title || "Untitled thread"),
+          );
+          b.title = [t.title, providerName(t.provider), t.status]
+            .filter(Boolean)
+            .join(" · ");
+          b.onclick = () => choose(p.id, t.id);
+          nav.append(b);
+          if (depth < 12)
+            for (const sub of all)
+              if (sub.parentId === t.id) add(sub, depth + 1);
+        }
+        for (const t of all)
+          if (!t.parentId || t.parentId === p.mainId) add(t, 0);
+        for (const t of all) add(t, 0);
+      }
+      if (!projects.length) {
+        const b = el("button", "", "New project");
+        b.prepend(icon("plus"));
+        b.onclick = newProject;
+        nav.append(b);
+      }
+      nav.scrollTop = scroll;
+    }
+    function newProject() {
+      $("create").showModal();
+    }
+    $("add").onclick = newProject;
+    $("cancel").onclick = () => $("create").close();
+    $("creation").onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget,
+        button = form.querySelector(".primary"),
+        error = form.querySelector(".error");
+      const name = form.elements.namedItem("name").value.trim();
+      if (!name) {
+        error.textContent = "Enter a project name.";
+        return;
+      }
+      button.disabled = true;
+      error.textContent = "";
+      try {
+        const { id } = await api("/api/create", {
+          name,
+          brief: form.elements.namedItem("brief").value.trim(),
+        });
+        form.reset();
+        $("create").close();
+        selected = id;
+        child = "";
+        stateVersion = "";
+        if (drawer.matches) shell.classList.add("fold");
+        refresh();
+      } catch (err) {
+        error.textContent = err.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+    function snippet(language, source) {
+      const block = el("div", "snippet"),
+        bar = el("div", "row");
+      bar.append(el("span", "cut", language || "Code"));
+      if (navigator.clipboard) {
+        const copy = el("button", "", "Copy");
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(source);
+            copy.textContent = "Copied";
+          } catch {
+            copy.textContent = "Select text to copy";
+          }
+          setTimeout(() => (copy.textContent = "Copy"), 1700);
+        };
+        bar.append(copy);
+      }
+      block.append(bar, el("pre", "", source));
+      return block;
+    }
+    function messageNode(msg, project, targets, linked) {
+      const mine = msg.role === "user";
+      const node = el("div", "msg" + (mine ? " user" : ""));
+      node.setAttribute("aria-label", mine ? "You" : msg.role || "Assistant");
+      const text = String(msg.text ?? "");
+      if (mine) {
+        node.textContent = text;
+        return node;
+      }
+      // Model output is data. Never pass it through an HTML parser or use it as a URL.
+      function inline(container, line, bold = true) {
+        const token =
+          /\x60([^\x60\n]+)\x60|\*\*([^*\n]+)\*\*|\[([^\]\n]{0,500})\]\(t3-thread:\/\/v2\/[^/\s]+\/([^/)\s]+)\)/g;
+        let end = 0;
+        for (const m of line.matchAll(token)) {
+          container.append(line.slice(end, m.index));
+          if (m[1]) container.append(el("code", "", m[1]));
+          else if (m[2] && bold) {
+            const strong = el("strong");
+            inline(strong, m[2], false);
+            container.append(strong);
+          } else {
+            const target = targets.get(m[4]);
+            if (target) {
+              const button = el(
+                "button",
+                "inlineThread",
+                m[3] || target.title || "Open thread",
+              );
+              button.title = "Open " + target.title;
+              button.onclick = () => choose(project, target.id);
+              container.append(button);
+              linked.add(target.id);
+            } else container.append(m[3] || "Thread");
+          }
+          end = m.index + m[0].length;
+        }
+        container.append(line.slice(end));
+      }
+      const lines = text.split(/\r?\n/);
+      let current = null;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line.trim()) {
+          current = null;
+          continue;
+        }
+        const fence = line.match(/^\s*(\x60{3,}|~{3,})\s*(.*)$/);
+        if (fence) {
+          const source = [];
+          while (++i < lines.length) {
+            const close = lines[i].trim();
+            if (
+              close.startsWith(fence[1]) &&
+              [...close].every((c) => c === fence[1][0])
+            )
+              break;
+            source.push(lines[i]);
+          }
+          node.append(snippet(fence[2], source.join("\n")));
+          current = null;
+          continue;
+        }
+        const bullet = line.match(/^\s*(?:[-+*]|(\d{1,8})[.)])\s+(.+)$/);
+        const heading = line.match(/^#{1,6}\s+(.+)$/);
+        const tag = bullet ? (bullet[1] ? "ol" : "ul") : heading ? "h3" : "p";
+        if (!current || current.localName !== tag || heading) {
+          current = el(tag);
+          if (tag === "ol") current.start = Number(bullet[1]);
+          node.append(current);
+        }
+        if (bullet) {
+          const item = el("li");
+          inline(item, bullet[2]);
+          current.append(item);
+        } else {
+          if (current.childNodes.length) current.append("\n");
+          inline(current, heading ? heading[1] : line);
+        }
+      }
+      return node;
+    }
+    function makePane(worker) {
+      const root = $(worker ? "worker" : "main");
+      root.append($("pane").content.cloneNode(true));
+      const get = (selector) => root.querySelector(selector);
+      const feed = get(".feed"),
+        stream = get(".stream"),
+        hero = get(".hero"),
+        form = get("form"),
+        box = get("textarea"),
+        provider = get("select"),
+        nav = get(".nav"),
+        link = get("a");
+      let key = "",
+        project = "",
+        id = "",
+        signature = "",
+        request = 0,
+        current = null,
+        thread = null;
+      nav.append(icon(worker ? "back" : "panel"));
+      nav.title = worker ? "Close thread" : "Toggle projects";
+      nav.setAttribute("aria-label", nav.title);
+      nav.onclick = () =>
+        worker ? choose(selected) : shell.classList.toggle("fold");
+      provider.hidden = worker;
+      provider.onchange = () => providers.set(key, provider.value);
+      box.placeholder = worker
+        ? "Steer this thread…"
+        : "Ask a question or start a task…";
+      box.setAttribute(
+        "aria-label",
+        worker ? "Worker message" : "Project message",
+      );
+      function resize() {
+        box.style.height = "auto";
+        box.style.height = Math.min(160, box.scrollHeight + 3) + "px";
+      }
+      function controls() {
+        get(".send").disabled = !box.value.trim() || pending.has(key) || !id;
+        get(".tools span").textContent = pending.has(key)
+          ? "Sending…"
+          : worker
+            ? providerName(thread?.provider) || "Thread"
+            : "";
+        get(".error").textContent = errors.get(key) || "";
+      }
+      box.oninput = () => {
+        drafts.set(key, box.value);
+        resize();
+        controls();
+      };
+      box.onkeydown = (e) => {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          form.requestSubmit();
+        }
+      };
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const text = box.value.trim(),
+          k = key,
+          original = box.value;
+        if (!text || pending.has(k) || !id) return;
+        errors.delete(k);
+        pending.add(k);
+        controls();
+        try {
+          await api("/api/send", {
+            project,
+            id,
+            text,
+            ...(worker ? {} : { provider: provider.value }),
+          });
+          if (drafts.get(k) === original) {
+            drafts.delete(k);
+            if (k === key) {
+              box.value = "";
+              resize();
+            }
+          }
+          if (k === key) signature = "";
+          refresh();
+        } catch (err) {
+          errors.set(k, err.message);
+        } finally {
+          pending.delete(k);
+          controls();
+        }
+      };
+      function empty() {
+        hero.replaceChildren(
+          icon(worker ? "branch" : "cloud"),
+          el(
+            "h1",
+            "",
+            worker ? "Thread started" : current?.name || "Your projects",
+          ),
+        );
+        hero.append(
+          el(
+            "p",
+            "brief",
+            worker
+              ? "Updates will appear here."
+              : current?.brief ||
+                  (current
+                    ? "Ask a question, continue existing work or start a new thread."
+                    : "Create a project to start a conversation."),
+          ),
+        );
+        if (!current) {
+          const b = el("button", "primary", "Create project");
+          b.onclick = newProject;
+          hero.append(b);
+        }
+        hero.hidden = false;
+      }
+      function subtitle(value) {
+        const provider = providerName(thread?.provider);
+        const model = String(thread?.model || "");
+        const details = [
+          worker ? provider : "Project",
+          model.toLowerCase() === provider.toLowerCase() ? "" : model,
+          value,
+        ];
+        get("header .sub").textContent = details.filter(Boolean).join(" · ");
+      }
+      function show(p, t) {
+        const nextID = worker ? t?.id : p?.mainId;
+        const next = JSON.stringify([p?.id, nextID]);
+        current = p;
+        thread = t;
+        root.hidden = worker && !t;
+        form.hidden = !nextID;
+        get("h2").textContent = worker
+          ? t?.title || "Thread"
+          : p?.name || "Projects";
+        subtitle(t?.status);
+        link.hidden = true;
+        link.removeAttribute("href");
+        if (typeof t?.link === "string" && /^t3code:\/\//i.test(t.link)) {
+          try {
+            const url = new URL(t.link);
+            if (url.protocol === "t3code:") {
+              link.href = url.href;
+              link.hidden = false;
+            }
+          } catch {}
+        }
+        if (key !== next) {
+          request++;
+          key = next;
+          id = nextID;
+          project = p?.id;
+          signature = "";
+          box.value = drafts.get(key) || "";
+          provider.value = providers.get(key) || "auto";
+          resize();
+          stream.replaceChildren();
+          hero.hidden = true;
+          if (!nextID) empty();
+          else stream.append(el("div", "sub", "Loading conversation…"));
+        }
+        controls();
+      }
+      async function poll() {
+        if (root.hidden || !id) return;
+        const seq = ++request;
+        try {
+          const data = await api(
+            "/api/thread?" + new URLSearchParams({ project, id }),
+          );
+          if (seq !== request) return;
+          subtitle(data.status || thread?.status);
+          controls();
+          const related = worker
+            ? []
+            : current.threads.filter(
+                (t) =>
+                  t.id !== current.mainId &&
+                  (!t.parentId || t.parentId === current.mainId),
+              );
+          const targets = new Map(
+            current.threads
+              .filter((t) => t.id !== current.mainId)
+              .map((t) => [t.id, t]),
+          );
+          const next = JSON.stringify([
+            data.messages,
+            related,
+            [...targets.keys()],
+          ]);
+          if (next === signature) return;
+          const bottom =
+            !signature ||
+            feed.scrollHeight - feed.clientHeight - feed.scrollTop < 75;
+          signature = next;
+          const linked = new Set();
+          const nodes = data.messages.map((msg) =>
+            messageNode(msg, project, targets, linked),
+          );
+          for (const t of related) {
+            if (linked.has(t.id)) continue;
+            const b = el("button", "branch");
+            b.append(
+              icon("branch"),
+              el("span", "cut", t.title || "Thread"),
+              el("span", "dot " + status(t.status)),
+            );
+            b.onclick = () => choose(project, t.id);
+            nodes.push(b);
+          }
+          stream.replaceChildren(...nodes);
+          hero.hidden = true;
+          if (!nodes.length) empty();
+          if (bottom) feed.scrollTop = feed.scrollHeight;
+        } catch (err) {
+          if (seq === request) get(".error").textContent = err.message;
+        }
+      }
+      return { show, poll };
+    }
+    const main = makePane(false),
+      worker = makePane(true);
+    document
+      .querySelectorAll("[data-icon]")
+      .forEach((n) => n.replaceWith(icon(n.dataset.icon)));
+    function render() {
+      const p = projects.find((p) => p.id === selected) || projects[0];
+      selected = p?.id || "";
+      const t = p?.threads.find((t) => t.id === child && t.id !== p.mainId);
+      if (!t) child = "";
+      const feed = $("main").querySelector(".feed");
+      const atEnd = feed.scrollHeight - feed.clientHeight - feed.scrollTop < 75;
+      shell.classList.toggle("split", !!t);
+      if (atEnd)
+        requestAnimationFrame(() => {
+          feed.scrollTop = feed.scrollHeight;
+        });
+      document.title = (p?.name || "Projects") + " · Cloudcloud";
+      sidebar();
+      main.show(
+        p,
+        p?.threads.find((t) => t.id === p.mainId),
+      );
+      worker.show(p, t);
+    }
+    async function refresh() {
+      if (polling) {
+        refreshAgain = true;
+        return;
+      }
+      polling = true;
+      try {
+        const { projects: list, boat } = await api("/api/state");
+        $("network").textContent = "";
+        $("boat").textContent = boat || "Boat";
+        $("boat").title = boat || "";
+        const version = JSON.stringify(list);
+        if (version !== stateVersion) {
+          projects = list;
+          stateVersion = version;
+          render();
+        }
+        await Promise.all([main.poll(), worker.poll()]);
+      } catch (err) {
+        $("network").textContent = err.message;
+        if (!stateVersion) {
+          render();
+          $("main").querySelector(".error").textContent = err.message;
+        }
+      } finally {
+        polling = false;
+        if (refreshAgain) {
+          refreshAgain = false;
+          refresh();
+        }
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refresh();
+    });
+    setInterval(() => {
+      if (!document.hidden && !polling) refresh();
+    }, 4000);
+    refresh();
+  </script>
+</html>
