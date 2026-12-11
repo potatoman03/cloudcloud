@@ -2,7 +2,11 @@
 
 An experimental macOS workspace for directing coding agents from a project conversation. Built in SwiftUI. This independent, unofficial project is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. or the providers.
 
-### Run locally
+### Use Boat with T3 Code
+
+[Set up the Boat helper](docs/T3-BOAT.md) to start and restore a personal VM, use T3’s SSH environment and keep provider logins on your Mac. This path works independently of the SwiftUI app.
+
+### Run the experimental Mac app
 
 Use macOS 14 or newer, Xcode with Swift 5.10 or newer, and Git.
 

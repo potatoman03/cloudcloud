@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "./script/build_and_run.sh",
-    "test": "node --test router.test.mjs cli.test.mjs test.mjs",
+    "test": "node --test script/t3-boat.test.mjs router.test.mjs cli.test.mjs test.mjs",
     "proof": "node script/boat.mjs"
   },
   "engines": {"node": ">=22"}

@@ -1,0 +1,11 @@
+{
+  "scripts": [
+    { "name": "Start Boat", "command": "./boat.mjs up", "icon": "play" },
+    {
+      "name": "Boat status",
+      "command": "./boat.mjs status",
+      "icon": "configure"
+    },
+    { "name": "Stop Boat", "command": "./boat.mjs stop", "icon": "configure" }
+  ]
+}
