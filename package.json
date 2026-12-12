@@ -8,7 +8,7 @@
     "start": "./script/build_and_run.sh",
     "projects": "node boat/projects.mjs",
     "eval": "node script/routing-evals.mjs",
-    "test": "node script/routing-evals.mjs && node --test script/usage.test.mjs script/artifacts.test.mjs script/context.test.mjs script/devin.test.mjs script/rules.test.mjs script/dispatch.test.mjs script/t3-boat.test.mjs router.test.mjs cli.test.mjs test.mjs",
+    "test": "node script/routing-evals.mjs && node --test script/dashboard.test.mjs script/claude-usage.test.mjs script/usage.test.mjs script/artifacts.test.mjs script/context.test.mjs script/devin.test.mjs script/rules.test.mjs script/dispatch.test.mjs script/t3-boat.test.mjs router.test.mjs cli.test.mjs test.mjs",
     "proof": "node script/boat.mjs"
   },
   "engines": {"node": ">=22"}

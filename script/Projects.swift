@@ -24,6 +24,7 @@ struct ProjectsView: NSViewRepresentable {
   static let server = Process()
   func makeCoordinator() -> Coordinator { Coordinator() }
   final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
+    let usage = UsageBrowser()
     func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
       guard frame.isMainFrame else { completionHandler(nil); return }
@@ -67,6 +68,7 @@ struct ProjectsView: NSViewRepresentable {
     let web = WKWebView()
     web.navigationDelegate = context.coordinator
     web.uiDelegate = context.coordinator
+    context.coordinator.usage.start(web)
     web.underPageBackgroundColor = .windowBackgroundColor
     let resources = Bundle.main.resourceURL!
     let node = (try? String(contentsOf: resources.appendingPathComponent("node-path"), encoding: .utf8)) ?? ""

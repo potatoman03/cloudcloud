@@ -42,7 +42,13 @@ In Run rules, draft one condition at a time. Try “For low-lift one-off design 
 
 ## Usage
 
-**Accounts** queries the signed-in CLIs and shows account-wide limits and Boat plan consumption. A reset credit replenishes a limit and differs from a usage credit. The refresh control makes a new request. **Threads** reads per-turn input, cached input and output from T3's local SQLite projections for the visible threads. Cached reads are included once. The API estimate uses exact model matches in T3's local rate file. It only covers priced turns. Subscription billing, fees, special pricing and missing data can make actual charges different. If T3 changes its schema, readings may be unavailable.
+**Accounts** queries the signed-in CLIs and shows account-wide limits and Boat plan consumption. A reset credit replenishes a limit and differs from a usage credit. While Usage is visible, provider CLI readings refresh every minute. Use **Connect** in the Mac app for Devin on-demand dollars, Claude usage credits and Google One AI credits. Complete sign-in on the provider page and open Usage if the provider redirects to its home screen. Verify you chose the same account as your local CLI. The app does not match identities across providers.
+
+Connected pages refresh every five minutes while the Mac app runs. WebKit owns its own sign-ins. The reader only extracts displayed fields on recognized English-language usage pages. Parsed readings stay in ~/.cloudcloud/usage with the collection date. A website change, login expiry, organization switch or provider restrictions on embedded sign-in can prevent refresh. The app flags older readings and drops balances after 24 hours. Disconnect stops polling and deletes the reading. It does not sign out the provider. The refresh button requests new CLI readings subject to their cooldowns and reloads the latest web readings.
+
+Boat reports standard hours. Small VM estimates assume half the standard rate and no other spending. The plan and wallet are separate.
+
+**Threads** reads per-turn input, cached input and output from T3's local SQLite projections for the visible threads. Cached reads are included once. The API estimate uses exact model matches in T3's local rate file. It only covers priced turns. Subscription billing, fees, special pricing and missing data can make actual charges different. If T3 changes its schema, readings may be unavailable.
 
 ## Artifacts
 

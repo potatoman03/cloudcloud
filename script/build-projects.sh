@@ -4,10 +4,10 @@ cd "$(dirname "$0")/.."
 app="$PWD/dist/Cloudcloud Projects.app"
 contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources/boat"
-swiftc -parse-as-library script/Projects.swift -o "$contents/MacOS/Projects"
+swiftc -parse-as-library script/Projects.swift script/UsageBrowser.swift -o "$contents/MacOS/Projects"
 printf '%s' "$(command -v node)" > "$contents/Resources/node-path"
 cp router.mjs "$contents/Resources/"
-cp boat/{AGENTS.md,sandbox.mjs,*-usage.mjs,usage.mjs,usage.js,artifacts.mjs,artifacts.js,context.js,context.mjs,boat.mjs,dispatch.mjs,devin.mjs,rules.mjs,projects.html,projects.mjs,run,t3.json} "$contents/Resources/boat/"
+cp boat/{AGENTS.md,dashboard.js,sandbox.mjs,*-usage.mjs,usage.mjs,usage.js,artifacts.mjs,artifacts.js,context.js,context.mjs,boat.mjs,dispatch.mjs,devin.mjs,rules.mjs,projects.html,projects.mjs,run,t3.json} "$contents/Resources/boat/"
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

@@ -152,6 +152,46 @@ export async function stopMachine(groups, { project, id }) {
     throw Error("Stop unconfirmed. Check Boat.");
   });
 }
+// Web balances and CLI limits can belong to different accounts. Their
+// timestamps and provenance travel independently, even when one probe fails.
+export function withDashboard(live, page, now = Date.now()) {
+  const age = now - Date.parse(page?.date);
+  if (
+    !Number.isFinite(age) ||
+    age < 0 ||
+    age > 86400000 ||
+    number(page?.credits) == null
+  )
+    return live;
+  const stale = page.source !== "Browser" || age > 360000;
+  const windows = Array.isArray(page.windows)
+    ? page.windows
+        .filter((w) => number(w?.left) != null && w.left <= 100)
+        .map((w) => (stale ? { label: w.label, left: w.left } : w))
+    : [];
+  return {
+    ...(live || {
+      source: page.source,
+      date: page.date,
+      windows,
+      stale,
+      plan: page.plan,
+    }),
+    credits: page.credits,
+    creditUnit: page.creditUnit,
+    creditDate: page.date,
+    creditStale: stale,
+    connected: page.source === "Browser",
+    spent: page.spent,
+    resets: page.resets,
+  };
+}
+function dashboard(key, live = null) {
+  return withDashboard(
+    live,
+    json(home + "/.cloudcloud/usage/" + key + ".json"),
+  );
+}
 export async function usage(groups) {
   const rows = threads(groups);
   const [tokens, limits, agy, vms, codex, claude] = await Promise.all([
@@ -173,12 +213,21 @@ export async function usage(groups) {
     checked: new Date().toISOString(),
     quotas: {
       codex,
-      claudeAgent: claude,
-      antigravity: agy,
-      acpRegistry_devin: null,
+      claudeAgent: dashboard("claudeAgent", claude),
+      antigravity: dashboard("antigravity", agy),
+      acpRegistry_devin: dashboard("acpRegistry_devin"),
     },
     boat: b && {
       hours: b.planIncluded?.vmHoursRemaining,
+      dollars:
+        b.creditSecondsPerDollar > 0 &&
+        number(b.subscriptionRemainingSeconds) != null
+          ? b.subscriptionRemainingSeconds / b.creditSecondsPerDollar
+          : null,
+      smallHours:
+        number(b.planIncluded?.vmHoursRemaining) != null
+          ? b.planIncluded.vmHoursRemaining * 2
+          : null,
       total: b.planIncluded?.vmHours,
       price: b.sandboxPlanDollars,
       wallet: b.wallet?.balanceDollars,
