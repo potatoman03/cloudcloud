@@ -8,7 +8,7 @@ Use macOS with OpenSSH, Node 22.12+, a signed-in Boat CLI and T3 Code desktop wi
 
 ```sh
 mkdir -p ~/Developer
-mkdir ~/Developer/Boat && cp boat/{boat.mjs,run,t3.json,AGENTS.md} ~/Developer/Boat/
+mkdir ~/Developer/Boat && cp boat/{boat.mjs,sandbox.mjs,run,t3.json,AGENTS.md} ~/Developer/Boat/
 cd ~/Developer/Boat
 echo root > .scope
 echo "Personal coding workspace" > PROJECT.md
@@ -24,7 +24,7 @@ In T3 desktop select **Settings → Environments → Add environment → SSH**. 
 
 Start a thread in **Boat** on the Mac. Pick your signed-in provider and try this prompt.
 
-> Use ./run to create and test a small JavaScript function in ~/workspace. Show the test output.
+> Use ./boat.mjs run to create and test a small JavaScript function in ~/workspace. Show the test output.
 
 The project includes T3 script entries for start, status and stop. You can always run the following commands from its local terminal.
 
@@ -35,7 +35,7 @@ The project includes T3 script entries for start, status and stop. You can alway
 ./boat.mjs stop     # wait for stopped state
 ```
 
-Use separate directories or branches for concurrent edits. Agents share the same filesystem. This helper does not synchronize files, switch providers automatically or transfer transcripts. Some providers ignore AGENTS.md. Explicitly specify the SSH target in prompts. Local provider permissions still apply. To run a provider directly inside the remote environment, authenticate there separately if your provider permits it. Never copy credentials into a repository. Resume uses --no-env, which can remove third-party credential files.
+The Projects helper ./run instead uses independent thread VMs. For the shared SSH workspace use ./boat.mjs run. Use separate directories or branches for concurrent edits. Agents share the same filesystem. This helper does not synchronize files, switch providers automatically or transfer transcripts. Some providers ignore AGENTS.md. Explicitly specify the SSH target in prompts. Local provider permissions still apply. To run a provider directly inside the remote environment, authenticate there separately if your provider permits it. Never copy credentials into a repository. Resume uses --no-env, which can remove third-party credential files.
 
 The 30-minute lifetime starts on creation or resume. Running up again on an active VM does not extend it. Save and push changes before expiry. Stopped storage is temporary (Boat CLI reports 14 days). A snapshot is not a backup. If creation is interrupted, check boat list before retrying. If SSH fails, check your network and SSH config before running up again. T3 may need to reconnect.
 

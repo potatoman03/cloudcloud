@@ -16,6 +16,8 @@ import { defaults, presets, byId, validateRules } from "./rules.mjs";
 import { readContext, saveContext, contextPrompt } from "./context.mjs";
 import { dispatch } from "./dispatch.mjs";
 
+import { handleArtifacts } from "./artifacts.mjs";
+import { usage, stopMachine } from "./usage.mjs";
 process.umask(0o077);
 const root = homedir() + "/.cloudcloud/projects",
   t3 = homedir() + "/.t3/bin/t3";
@@ -93,7 +95,7 @@ async function create({ name, brief = "" }) {
   const id = randomUUID(),
     path = root + "/" + id;
   mkdirSync(path);
-  for (const file of ["boat.mjs", "run", "t3.json", "AGENTS.md"])
+  for (const file of ["boat.mjs", "sandbox.mjs", "run", "t3.json", "AGENTS.md"])
     copyFileSync(here + "/" + file, path + "/" + file);
   writeFileSync(path + "/.scope", id);
   writeFileSync(path + "/PROJECT.md", brief);
@@ -126,6 +128,7 @@ async function create({ name, brief = "" }) {
 }
 const view = (id) =>
   cached("view:" + id, 3000, () => thread("show", ["--messages", "200", id]));
+const latestThreads = new Map();
 function list(p) {
   return cached(p.id, 2500, async () => {
     const lead = await view(p.mainId);
@@ -166,7 +169,7 @@ function list(p) {
     if (verified.length)
       writeFileSync(index, JSON.stringify([...known, ...verified]));
     rows.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
-    return rows
+    const result = rows
       .filter((r) => r.projectId === p.projectId && !r.archived)
       .map((r) => ({
         id: r.threadId,
@@ -180,6 +183,8 @@ function list(p) {
           "t3code://threads/",
         ),
       }));
+    latestThreads.set(p.id, result);
+    return result;
   });
 }
 const ledger = (p) => root + "/" + p.id + ".events";
@@ -205,6 +210,22 @@ async function api(url, body) {
       : devinExcerpt(org, id, cursor);
   }
   const projects = all();
+  if (url.pathname === "/api/usage" || url.pathname === "/api/stop") {
+    const groups = await Promise.all(
+      projects.map(async (p) => ({
+        ...p,
+        threads:
+          (!body && latestThreads.get(p.id)) || (await list(p).catch(() => [])),
+      })),
+    );
+    if (body && url.pathname === "/api/stop") {
+      await stopMachine(groups, body);
+      cache.delete("usage");
+      return { ok: true };
+    }
+    if (url.searchParams.get("refresh") === "1") cache.delete("usage");
+    return cached("usage", 30000, () => usage(groups));
+  }
   if (url.pathname === "/api/create") return create(body);
   if (url.pathname === "/api/state")
     return {
@@ -379,7 +400,7 @@ if (process.argv[2] === "adopt") {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' blob:; img-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
     res.setHeader("Content-Type", "application/json");
     try {
@@ -395,9 +416,14 @@ if (process.argv[2] === "adopt") {
       }
       if (
         req.method === "GET" &&
-        ["/context.js", "/dispatch.mjs", "/router.mjs", "/rules.mjs"].includes(
-          url.pathname,
-        )
+        [
+          "/usage.js",
+          "/artifacts.js",
+          "/context.js",
+          "/dispatch.mjs",
+          "/router.mjs",
+          "/rules.mjs",
+        ].includes(url.pathname)
       ) {
         res.setHeader("Content-Type", "text/javascript; charset=utf-8");
         return res.end(
@@ -406,10 +432,12 @@ if (process.argv[2] === "adopt") {
           ),
         );
       }
+      if (["/api/artifacts", "/api/artifacts/file"].includes(url.pathname))
+        return await handleArtifacts(req, res, url, all());
       validate(req.headers["x-projects"] === "1");
       let body;
       if (
-        ["/api/create", "/api/send"].includes(url.pathname) ||
+        ["/api/create", "/api/send", "/api/stop"].includes(url.pathname) ||
         (["/api/rules", "/api/context"].includes(url.pathname) &&
           req.method === "POST")
       ) {
