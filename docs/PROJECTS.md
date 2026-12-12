@@ -15,6 +15,14 @@ Start with a request such as “Create a small Node module that converts inches 
 
 The center pane persists as the project lead. A local router sends matched follow-ups directly to the owning T3 child. T3 wakes the lead on completion. New requests, ambiguous ownership, questions and provider changes go to the lead with routing guidance. The lead decides what to delegate and may ask for clarification. The selector requests a worker preset. Check the actual provider and model in the worker header. Switching providers can create another T3 child under the same lead. The selector does not change the lead model. Provider compliance with instructions is not guaranteed.
 
+### Project context
+
+Open **Context** to edit the brief and maintain up to ten reference notes. Import text or Markdown, or type a note. Saving updates PROJECT.md and PROJECT_NOTES.json in the local controller. New messages remind agents where to read relevant context. Agents may share excerpts with the selected model, so leave credentials out. References are local to the controller and are not automatically copied to Boat.
+
+### Finding and directing work
+
+Press **⌘K** to find a project or thread by title, provider or model. **New thread** requests a separate child on your next message. Selecting a model in either composer requests a one-time route. Use Run rules for a persistent preference. The preview above the composer is a prediction based on local rules and recent activity. The worker header shows T3’s actual model. The app remembers the last open project and child on this device.
+
 ## Run rules
 
 Open **Run rules** in a project header to choose worker presets. Open it in a child header to set **This thread** or restore inheritance. Settings are local to the project. The composer selects the model for an assignment. A saved thread override takes precedence over the category preset. A plain follow-up normally keeps the current worker. When a selected target differs, the lead is asked to hand off to another child. The original child's provider does not change.

@@ -33,7 +33,7 @@ export function dispatch({
   const pinned = owner && rules.threads[owner.id];
   const same =
     owner?.provider === model.provider && owner?.model === model.model;
-  const direct = threadId && !pinned && provider === "auto";
+  const direct = threadId && !pinned && !explicit && provider === "auto";
   const reuse =
     owner &&
     (direct ||
@@ -61,6 +61,8 @@ export function dispatch({
     target: null,
     prompt: instruction(rules, model, type, hint) + text,
     reason: plan.reason,
+    action: plan.action,
+    type,
     model,
   };
 }

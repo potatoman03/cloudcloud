@@ -153,7 +153,7 @@ export function instruction(rules, model, type, hint) {
   return (
     "[Project route: " +
     hint +
-    ". Replace earlier worker defaults. For delegated work use delegate_task target " +
+    ". Replace earlier worker defaults. When the user says /new, always start a separate child. Pass the project context instructions on to every child. For delegated work use delegate_task target " +
     JSON.stringify(target(model)) +
     " for this " +
     type +

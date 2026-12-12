@@ -13,6 +13,7 @@ import {
   existsSync,
 } from "node:fs";
 import { defaults, presets, byId, validateRules } from "./rules.mjs";
+import { readContext, saveContext, contextPrompt } from "./context.mjs";
 import { dispatch } from "./dispatch.mjs";
 
 process.umask(0o077);
@@ -211,7 +212,13 @@ async function api(url, body) {
         projects.map(async (p) => ({
           id: p.id,
           name: p.name,
-          brief: p.brief,
+          brief: (() => {
+            try {
+              return readContext(p).brief;
+            } catch {
+              return "";
+            }
+          })(),
           mainId: p.mainId,
           threads: await list(p).catch(() => [
             { id: p.mainId, title: p.name, status: "offline" },
@@ -232,6 +239,10 @@ async function api(url, body) {
   } = body || Object.fromEntries(url.searchParams);
   const p = projects.find((p) => p.id === project);
   validate(p, "Unknown project");
+  if (url.pathname === "/api/context") {
+    if (!body) return readContext(p);
+    return saveContext(p, { brief: body.brief, notes: body.notes });
+  }
   const file = root + "/" + p.id + ".rules";
   const rules = existsSync(file)
     ? JSON.parse(readFileSync(file, "utf8"))
@@ -290,7 +301,10 @@ async function api(url, body) {
         )
         .map((m) => ({
           role: m.role,
-          text: m.text.replace(/^\[Project route: .*?\]\n/, ""),
+          text: m.text
+            .replace(/^\[Project context: .*?\]\n/, "")
+            .replace(/^\[Project route: .*?\]\n/, "")
+            .replace(/^\/new /, ""),
         })),
       status: data.thread.status,
     };
@@ -305,7 +319,7 @@ async function api(url, body) {
   let target = id,
     prompt = text,
     event;
-  if (id === p.mainId || rules.threads[id]) {
+  {
     const children = threads
       .filter((t) => t.parentId === p.mainId)
       .map((t) => ({ ...t, projectId: p.id }));
@@ -332,6 +346,8 @@ async function api(url, body) {
     }
     prompt = plan.prompt;
   }
+  const guidance = contextPrompt(p);
+  if (guidance) prompt = "[Project context: " + guidance + "]\n" + prompt;
   const result = await thread("send", [target, "-"], prompt);
   if (event) appendFileSync(ledger(p), JSON.stringify(event) + "\n");
   cache.delete("child:" + target);
@@ -339,7 +355,7 @@ async function api(url, body) {
   cache.delete("view:" + id);
   cache.delete("view:" + p.mainId);
   cache.delete(p.id);
-  return { runId: result.runId };
+  return { runId: result.runId, target };
 }
 if (process.argv[2] === "adopt") {
   const path = process.argv[3],
@@ -363,7 +379,7 @@ if (process.argv[2] === "adopt") {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
     res.setHeader("Content-Type", "application/json");
     try {
@@ -377,11 +393,25 @@ if (process.argv[2] === "adopt") {
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         return res.end(page);
       }
+      if (
+        req.method === "GET" &&
+        ["/context.js", "/dispatch.mjs", "/router.mjs", "/rules.mjs"].includes(
+          url.pathname,
+        )
+      ) {
+        res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+        return res.end(
+          readFileSync(
+            here + (url.pathname === "/router.mjs" ? "/.." : "") + url.pathname,
+          ),
+        );
+      }
       validate(req.headers["x-projects"] === "1");
       let body;
       if (
         ["/api/create", "/api/send"].includes(url.pathname) ||
-        (url.pathname === "/api/rules" && req.method === "POST")
+        (["/api/rules", "/api/context"].includes(url.pathname) &&
+          req.method === "POST")
       ) {
         validate(
           req.method === "POST" && req.headers.origin === "http://" + host,
@@ -390,7 +420,9 @@ if (process.argv[2] === "adopt") {
         req.setEncoding("utf8");
         for await (const part of req) {
           data += part;
-          validate(data.length <= 64000);
+          validate(
+            data.length <= (url.pathname === "/api/context" ? 1100000 : 64000),
+          );
         }
         body = JSON.parse(data);
         validate(body && typeof body === "object");

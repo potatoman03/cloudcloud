@@ -826,6 +826,243 @@
         margin-bottom: 24px;
       }
     }
+    :root {
+      --bg: #1b1b1c;
+      --rail: #202021;
+      --rule: #353536;
+      --text: #ededea;
+      --muted: #aaa9ad;
+      --accent: #c8bff5;
+    }
+    aside {
+      width: 262px;
+    }
+    .quick,
+    #openDevin {
+      height: 36px;
+      margin: 1px 10px;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .quick svg,
+    #openDevin svg {
+      width: 17px;
+      color: #c9c8cd;
+    }
+    .quick kbd {
+      margin-left: auto;
+      font:
+        12px -apple-system,
+        sans-serif;
+      color: var(--muted);
+    }
+    .eyebrow {
+      padding-top: 24px;
+      font-size: 12px;
+    }
+    nav .project {
+      font-size: 14px;
+      letter-spacing: -0.1px;
+    }
+    nav .child {
+      font-size: 13px;
+      padding-block: 7px;
+    }
+    .workerTag {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 17px;
+    }
+    .threadTitle {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+    nav .child .dot {
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+    nav .child:not(.active):hover .workerTag {
+      color: var(--text);
+    }
+    .user {
+      background: #393037;
+      border-radius: 17px 17px 5px 17px;
+    }
+    .stream {
+      line-height: 1.6;
+      gap: 24px;
+    }
+    #worker {
+      background: #19191a;
+    }
+    .composer {
+      background: #29292a;
+      border-color: #414143;
+      box-shadow: 0 4px 16px #0002;
+    }
+    .tools select {
+      font-size: 13px;
+      max-width: 70%;
+      width: auto;
+    }
+    .tools .newMode {
+      color: var(--accent);
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+    .routeHint {
+      max-width: 720px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-inline: 6px;
+    }
+    .routeHint svg {
+      width: 14px;
+    }
+    .routeHint strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .contextButton {
+      margin-left: auto;
+      white-space: nowrap;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .contextButton svg {
+      width: 16px;
+    }
+    #main .rulesButton {
+      margin-left: 0;
+    }
+    section header {
+      gap: 5px;
+    }
+    section header > .cut {
+      flex: 1;
+    }
+    .split .contextButton span,
+    .split .rulesButton span {
+      display: none;
+    }
+    .modelMark {
+      font:
+        500 11px -apple-system,
+        sans-serif;
+      color: var(--muted);
+      padding-left: 5px;
+    }
+    #find {
+      padding: 10px;
+      width: min(520px, 94vw);
+      background: #252526;
+    }
+    #find .query {
+      border-bottom: 1px solid var(--rule);
+      padding: 5px 8px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    #find input {
+      outline: none;
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+    }
+    #results {
+      max-height: 52vh;
+      overflow: auto;
+      padding-top: 8px;
+    }
+    #results button {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+    }
+    #results .selected {
+      background: #ffffff12;
+    }
+    #results small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .inlineThread small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .bottom:has(.routeHint:not([hidden])) {
+      padding-top: 4px;
+    }
+    @media (max-width: 680px) {
+      .contextButton span,
+      .rulesButton span {
+        display: none;
+      }
+      .stream {
+        font-size: 15px;
+      }
+      aside {
+        max-width: 86vw;
+      }
+    }
+    details.assignment {
+      border-left: 2px solid #59575f;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    details.assignment summary {
+      cursor: pointer;
+      list-style: revert;
+      color: var(--text);
+      font-weight: 500;
+    }
+    details.assignment[open] summary {
+      margin-bottom: 12px;
+    }
+    .reference {
+      display: inline;
+      padding: 0 3px;
+      color: var(--accent);
+      font-size: 0.9em;
+    }
+    .msg .inlineThread {
+      font-weight: 500;
+    }
+    .tools select {
+      min-width: 0;
+    }
+    .tools .newMode {
+      flex: none;
+    }
+    .workerTag {
+      letter-spacing: 0.1px;
+    }
+    .working {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 5px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .working .dot {
+      background: #b7a4fa;
+      border: 0;
+    }
   </style>
   <div id="shell">
     <button id="shade" aria-label="Close navigation"></button>
@@ -839,6 +1076,12 @@
           <i data-icon="plus"></i>
         </button>
       </header>
+      <button class="quick" id="newTask">
+        <i data-icon="compose"></i>New thread
+      </button>
+      <button class="quick" id="lookup">
+        <i data-icon="search"></i>Search<kbd>⌘ K</kbd>
+      </button>
       <button id="openDevin" aria-pressed="false">
         <i data-icon="devin"></i>Devin Cloud
       </button>
@@ -904,6 +1147,17 @@
       </div>
     </section>
   </div>
+  <dialog id="find" aria-label="Search projects and threads">
+    <div class="query">
+      <i data-icon="search"></i
+      ><input
+        type="search"
+        aria-label="Find projects and threads"
+        placeholder="Search projects, threads or models"
+      /><button aria-label="Close search"><i data-icon="close"></i></button>
+    </div>
+    <div id="results"></div>
+  </dialog>
   <dialog id="create">
     <form id="creation">
       <h1>New project</h1>
@@ -951,6 +1205,13 @@
         <h2 class="cut"></h2>
         <div class="sub cut"></div>
       </div>
+      <button
+        class="contextButton"
+        aria-label="Project context"
+        title="Project context"
+      >
+        <i data-icon="book"></i><span>Context</span>
+      </button>
       <button class="rulesButton" aria-label="Run rules" title="Run rules">
         <i data-icon="rules"></i><span>Run rules</span>
       </button>
@@ -964,9 +1225,19 @@
     </div>
     <div class="bottom">
       <div class="error" role="status"></div>
+      <div class="working" hidden></div>
+      <div class="routeHint" hidden></div>
       <form class="composer">
         <textarea rows="1" maxlength="32000"></textarea>
         <div class="tools">
+          <button
+            class="newMode"
+            hidden
+            title="Cancel new thread"
+            type="button"
+          >
+            New thread ×
+          </button>
           <i data-icon="branch"></i
           ><select aria-label="Project provider">
             <option value="auto">Auto route</option></select
@@ -978,10 +1249,14 @@
       </form>
     </div>
   </template>
+  <script src="/context.js"></script>
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
     const paths = {
+      compose:
+        "M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7 M10 14l1-4 8-8 3 3-8 8z",
+      book: "M4 6a3 3 0 0 1 3-3h12v18H7a3 3 0 0 1-3-3z M4 18a3 3 0 0 1 3-3h12 M9 7h6",
       devin:
         "M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M8 13v2m8-2v2",
       search: "M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M16 16l5 5",
@@ -1025,8 +1300,8 @@
     drawer.onchange = fold;
     $("shade").onclick = () => shell.classList.add("fold");
     let projects = [],
-      selected = "",
-      child = "",
+      selected = localStorage.getItem("project") || "",
+      child = localStorage.getItem("child") || "",
       stateVersion = "",
       polling = false,
       refreshAgain = false;
@@ -1085,6 +1360,90 @@
             ? "waiting"
             : "";
     }
+    const shortModel = (t) =>
+      String(t?.model || "")
+        .replace(/^claude-/, "")
+        .replace(/^gpt-/, "GPT ")
+        .replace(/(opus|fable)-(\d+)-(\d+)/, "$1 $2.$3")
+        .replace("opus ", "Opus ")
+        .replace("fable ", "Fable ")
+        .replace("gemini-4-neon", "Neon")
+        .replace("adaptive", "Adaptive")
+        .replace("6.3-astra", "6.3 Astra")
+        .replace("6.2-sol", "6.2 Sol");
+    const tag = (t) =>
+      [providerName(t.provider), shortModel(t)].filter(Boolean).join(" · ");
+    const find = $("find"),
+      query = find.querySelector("input"),
+      results = $("results");
+    let index = 0;
+    function matches() {
+      index = 0;
+      results.replaceChildren();
+      const q = query.value.trim().toLowerCase();
+      for (const p of projects) {
+        for (const t of [null, ...p.threads.filter((t) => t.id !== p.mainId)]) {
+          const name = t ? t.title : p.name;
+          const subtitle = t ? p.name + " · " + tag(t) : "Project";
+          if (!(name + " " + subtitle).toLowerCase().includes(q)) continue;
+          const b = el("button"),
+            line = el("div", "cut", name);
+          line.append(el("small", "cut", subtitle));
+          b.append(icon(t ? "branch" : "folder"), line);
+          b.onclick = () => {
+            find.close();
+            choose(p.id, t?.id);
+            if (!drawer.matches) shell.classList.remove("fold");
+          };
+          results.append(b);
+        }
+      }
+      if (!results.childElementCount)
+        results.append(el("p", "sub", "No matching projects or threads"));
+      else results.firstElementChild.classList.add("selected");
+    }
+    function openSearch() {
+      find.showModal();
+      query.value = "";
+      matches();
+      query.focus();
+    }
+    $("lookup").onclick = openSearch;
+    find.querySelector("button").onclick = () => find.close();
+    query.oninput = matches;
+    query.onkeydown = (e) => {
+      const items = results.querySelectorAll("button");
+      if (!items.length) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        items[index].click();
+      }
+      if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+        e.preventDefault();
+        items[index].classList.remove("selected");
+        index =
+          (index + (e.key === "ArrowUp" ? -1 : 1) + items.length) %
+          items.length;
+        items[index].classList.add("selected");
+        items[index].scrollIntoView({ block: "nearest" });
+      }
+    };
+    document.addEventListener("keydown", (e) => {
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        e.key.toLowerCase() === "k" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+    const fresh = new Set();
+    $("newTask").onclick = () => {
+      if (!selected) return newProject();
+      choose(selected);
+      main.start();
+    };
     function sidebar() {
       const nav = $("projects"),
         scroll = nav.scrollTop;
@@ -1111,6 +1470,9 @@
             el("span", "dot " + status(t.status)),
             el("span", "cut", t.title || "Untitled thread"),
           );
+          const title = b.lastElementChild;
+          title.classList.add("threadTitle");
+          title.append(el("span", "workerTag cut", tag(t)));
           b.title = [t.title, providerName(t.provider), t.status]
             .filter(Boolean)
             .join(" · ");
@@ -1437,17 +1799,43 @@
       block.append(bar, el("pre", "", source));
       return block;
     }
-    function messageNode(msg, project, targets, linked) {
+    function messageNode(msg, project, targets, linked, assignment) {
       const mine = msg.role === "user";
       const node = el("div", "msg" + (mine ? " user" : ""));
       node.setAttribute("aria-label", mine ? "You" : msg.role || "Assistant");
       const text = String(msg.text ?? "");
+      if (mine && assignment && text.length > 220) {
+        const fold = el("details", "assignment");
+        fold.append(
+          el("summary", "", "Assignment from project lead"),
+          document.createTextNode(text),
+        );
+        return fold;
+      }
       if (mine) {
         node.textContent = text;
         return node;
       }
       // Model output is data. Never pass it through an HTML parser or use it as a URL.
       function inline(container, line, bold = true) {
+        const ref = line.match(
+          /\[([^\]]{1,140})\]\((?:[^()\n]*\/)?PROJECT(?:_NOTES\.json|\.md)(?:#L\d+)?\)/i,
+        );
+        if (ref) {
+          const before = line.slice(0, ref.index),
+            after = line.slice(ref.index + ref[0].length);
+          inline(container, before, bold);
+          const b = el("button", "reference", ref[1]);
+          b.title = "Open project context";
+          b.onclick = () =>
+            window.openContext(
+              projects.find((p) => p.id === project),
+              () => refresh(),
+            );
+          container.append(b);
+          inline(container, after, bold);
+          return;
+        }
         const token =
           /\x60([^\x60\n]+)\x60|\*\*([^*\n]+)\*\*|\[([^\]\n]{0,500})\]\(t3-thread:\/\/v2\/[^/\s]+\/([^/)\s]+)\)/g;
         let end = 0;
@@ -1466,7 +1854,10 @@
                 "inlineThread",
                 m[3] || target.title || "Open thread",
               );
-              button.title = "Open " + target.title;
+              button.title = "Open " + target.title + " · " + tag(target);
+              button.append(
+                el("small", "", " · " + providerName(target.provider)),
+              );
               button.onclick = () => choose(project, target.id);
               container.append(button);
               linked.add(target.id);
@@ -1638,12 +2029,14 @@
       try {
         await api("/api/rules", { project: session.project, rules });
         dialog.close();
+        document.dispatchEvent(new Event("rulesChanged"));
       } catch (err) {
         $("ruleError").textContent = err.message;
       } finally {
         busy(false);
       }
     };
+    const routeModule = import("/dispatch.mjs").catch(() => null);
     function makePane(worker) {
       const root = $(worker ? "worker" : "main");
       root.append($("pane").content.cloneNode(true));
@@ -1673,26 +2066,109 @@
         openRules(current, worker ? thread : null);
         if (!worker && provider.disabled) loadPresets(project, key);
       };
-      provider.hidden = worker;
+      const contextButton = get(".contextButton"),
+        hint = get(".routeHint"),
+        mode = get(".newMode");
+      contextButton.hidden = worker;
+      contextButton.onclick = () =>
+        window.openContext(current, (data) => {
+          current.brief = data.brief;
+          signature = "";
+          refresh();
+        });
+      let config = null,
+        previewSeq = 0;
+      function textForSend() {
+        return (
+          (!worker && fresh.has(project) ? "/new " : "") + box.value.trim()
+        );
+      }
+      mode.onclick = () => {
+        fresh.delete(project);
+        controls();
+        box.focus();
+      };
+      async function preview() {
+        const seq = ++previewSeq;
+        mode.hidden = worker || !fresh.has(project);
+        hint.hidden = true;
+        if (!config || !box.value.trim() || !id || pending.has(key)) return;
+        const lib = await routeModule;
+        if (!lib || seq !== previewSeq) return;
+        const children = current.threads
+          .filter((t) => t.parentId === current.mainId)
+          .map((t) => ({ ...t, projectId: project }));
+        const plan = lib.dispatch({
+          projectId: project,
+          text: textForSend(),
+          children,
+          recentThreadId: children[0]?.id,
+          provider: provider.value || "auto",
+          rules: config.rules,
+          threadId: worker ? id : undefined,
+        });
+        const dest = children.find((t) => t.id === plan.target);
+        const label = dest
+          ? "Continue"
+          : worker
+            ? "Hand off"
+            : plan.action === "answer"
+              ? "Project lead"
+              : plan.action === "inspect"
+                ? "Clarify"
+                : plan.action === "split"
+                  ? "Multiple tasks"
+                  : plan.type[0].toUpperCase() + plan.type.slice(1);
+        const target = dest
+          ? tag(dest)
+          : !worker && ["answer", "inspect", "split"].includes(plan.action)
+            ? tag(current.threads.find((t) => t.id === current.mainId) || {})
+            : plan.model.label;
+        hint.replaceChildren(
+          icon("branch"),
+          el("span", "cut", label),
+          el("strong", "cut", target),
+        );
+        hint.title = plan.reason;
+        hint.hidden = false;
+      }
       async function loadPresets(projectID, activeKey) {
         provider.replaceChildren(new Option("Auto route", "auto"));
         provider.disabled = true;
         provider.title = "Loading presets…";
         try {
-          const { presets } = await readRules(projectID);
+          const data = await readRules(projectID);
+          const { presets } = data;
           if (key !== activeKey) return;
-          provider.append(...presetOptions(presets));
+          config = data;
+          provider.options[0].text = worker ? "Current model" : "Auto route";
+          for (const source of new Set(presets.map((p) => p.provider))) {
+            const group = el("optgroup");
+            group.label = providerName(source);
+            group.append(
+              ...presetOptions(presets.filter((p) => p.provider === source)),
+            );
+            provider.append(group);
+          }
           const previous = providers.get(key);
           if (previous && presets.some((p) => p.id === previous))
             provider.value = previous;
           provider.title = "Choose a worker preset";
           provider.disabled = false;
+          preview();
         } catch {
           if (key === activeKey)
             provider.title = "Presets unavailable. Open Run rules to retry.";
         }
       }
-      provider.onchange = () => providers.set(key, provider.value);
+      provider.onchange = () => {
+        providers.set(key, provider.value);
+        preview();
+      };
+      if (worker) provider.setAttribute("aria-label", "Thread provider");
+      document.addEventListener("rulesChanged", () => {
+        if (id) loadPresets(project, key);
+      });
       box.placeholder = worker
         ? "Steer this thread…"
         : "Ask a question or start a task…";
@@ -1705,12 +2181,9 @@
         box.style.height = Math.min(160, box.scrollHeight + 3) + "px";
       }
       function controls() {
+        preview();
         get(".send").disabled = !box.value.trim() || pending.has(key) || !id;
-        get(".tools span").textContent = pending.has(key)
-          ? "Sending…"
-          : worker
-            ? providerName(thread?.provider) || "Thread"
-            : "";
+        get(".tools span").textContent = pending.has(key) ? "Sending…" : "";
         get(".error").textContent = errors.get(key) || "";
       }
       box.oninput = () => {
@@ -1734,12 +2207,21 @@
         pending.add(k);
         controls();
         try {
-          await api("/api/send", {
+          const selectedPreset = provider.value;
+          const sent = await api("/api/send", {
             project,
             id,
-            text,
-            ...(worker ? {} : { provider: provider.value }),
+            text: textForSend(),
+            provider: provider.value || "auto",
           });
+          if (providers.get(k) === selectedPreset) {
+            providers.delete(k);
+            if (key === k) provider.value = "auto";
+          }
+          const [sentProject] = JSON.parse(k);
+          if (!worker) fresh.delete(sentProject);
+          if (worker && k === key && sent.target === current.mainId)
+            choose(sentProject);
           if (drafts.get(k) === original) {
             drafts.delete(k);
             if (k === key) {
@@ -1786,13 +2268,28 @@
       }
       function subtitle(value) {
         const provider = providerName(thread?.provider);
-        const model = String(thread?.model || "");
+        const model = shortModel(thread);
         const details = [
-          worker ? provider : "Project",
+          worker ? provider : "Lead · " + provider,
           model.toLowerCase() === provider.toLowerCase() ? "" : model,
           value,
         ];
         get("header .sub").textContent = details.filter(Boolean).join(" · ");
+        const working = get(".working"),
+          state = status(value);
+        working.hidden = !["running", "waiting"].includes(state);
+        if (!working.hidden)
+          working.replaceChildren(
+            el("span", "dot"),
+            el(
+              "span",
+              "cut",
+              provider +
+                (state === "waiting"
+                  ? " is waiting · Check T3 for details"
+                  : " is working…"),
+            ),
+          );
       }
       function show(p, t) {
         const nextID = worker ? t?.id : p?.mainId;
@@ -1801,6 +2298,7 @@
         thread = t;
         root.hidden = worker && !t;
         form.hidden = rulesButton.hidden = !nextID;
+        contextButton.hidden = worker || !nextID;
         get("h2").textContent = worker
           ? t?.title || "Thread"
           : p?.name || "Projects";
@@ -1823,7 +2321,8 @@
           project = p?.id;
           signature = "";
           box.value = drafts.get(key) || "";
-          if (!worker && nextID) loadPresets(project, key);
+          config = null;
+          if (nextID) loadPresets(project, key);
           resize();
           stream.replaceChildren();
           hero.hidden = true;
@@ -1865,8 +2364,14 @@
             feed.scrollHeight - feed.clientHeight - feed.scrollTop < 75;
           signature = next;
           const linked = new Set();
-          const nodes = data.messages.map((msg) =>
-            messageNode(msg, project, targets, linked),
+          const nodes = data.messages.map((msg, i) =>
+            messageNode(
+              msg,
+              project,
+              targets,
+              linked,
+              worker && i === 0 && /^Act as the /.test(msg.text),
+            ),
           );
           for (const t of related) {
             if (linked.has(t.id)) continue;
@@ -1887,7 +2392,15 @@
           if (seq === request) get(".error").textContent = err.message;
         }
       }
-      return { show, poll };
+      return {
+        show,
+        poll,
+        start() {
+          fresh.add(project);
+          controls();
+          box.focus();
+        },
+      };
     }
     const main = makePane(false),
       worker = makePane(true);
@@ -1899,6 +2412,10 @@
       selected = p?.id || "";
       const t = p?.threads.find((t) => t.id === child && t.id !== p.mainId);
       if (!t) child = "";
+      if (p) {
+        localStorage.setItem("project", p.id);
+        localStorage.setItem("child", child);
+      }
       const feed = $("main").querySelector(".feed");
       const atEnd = feed.scrollHeight - feed.clientHeight - feed.scrollTop < 75;
       shell.classList.toggle("split", !!t);

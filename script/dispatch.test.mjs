@@ -32,3 +32,38 @@ test("handoff, question, ambiguity and foreign task stay with lead", () => {
   ])
     assert.equal(send(change).target, null);
 });
+test("one-off routes from a worker preserve the source and choose each provider", () => {
+  const children = [{ ...owner, model: "adaptive" }];
+  for (const [provider, slug] of [
+    ["astra", "gpt-6.3-astra"],
+    ["opus", "claude-opus-5-5"],
+    ["neon", "gemini-4-neon"],
+    ["fable", "claude-fable-5-2"],
+  ]) {
+    const result = send({ provider, children, threadId: owner.id });
+    assert.equal(result.target, null);
+    assert.equal(result.model.model, slug);
+    assert.ok(result.prompt.includes(owner.id));
+  }
+  assert.equal(
+    send({ provider: "adaptive", children, threadId: owner.id }).target,
+    owner.id,
+  );
+  assert.equal(
+    send({
+      text: "Ask Claude to review the above",
+      children,
+      threadId: owner.id,
+    }).model.id,
+    "opus",
+  );
+});
+test("new thread mode starts fresh even for a matched title", () => {
+  const result = send({
+    text: "/new Run Boat clamp tests",
+    provider: "adaptive",
+  });
+  assert.equal(result.action, "create");
+  assert.equal(result.target, null);
+  assert.equal(result.model.provider, "acpRegistry_devin");
+});
