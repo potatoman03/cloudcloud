@@ -152,8 +152,93 @@
     footer {
       color: var(--muted);
     }
-    header a {
+    .rulesButton {
       margin-left: auto;
+      gap: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .rulesButton svg {
+      width: 16px;
+    }
+    #rules {
+      width: min(560px, 94vw);
+      max-height: 94dvh;
+      padding: 24px;
+    }
+    #rules h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #rules h1 svg {
+      color: var(--accent);
+      width: 22px;
+      height: 22px;
+    }
+    #rulesScope {
+      margin: 6px 0 18px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    #rules label {
+      display: grid;
+      grid-template-columns: minmax(110px, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      margin: 0;
+    }
+    #rules select {
+      width: 100%;
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid #424246;
+      border-radius: 8px;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+    #rules select:hover {
+      border-color: #77757d;
+    }
+    #rules .override {
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: #c6b8ff0b;
+      color: var(--accent);
+    }
+    .override .sub {
+      display: block;
+      color: var(--muted);
+    }
+    #rules .actions {
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      gap: 8px;
+    }
+    #resetRules {
+      color: var(--muted);
+      margin-right: auto;
+      font-size: 13px;
+    }
+    @media (max-width: 1150px) {
+      .rulesButton span {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      #rules {
+        padding: 16px;
+      }
+      #rules label {
+        font-size: 13px;
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+      #rules .override {
+        padding: 10px 0;
+        background: none;
+      }
     }
     .brand {
       font-weight: 615;
@@ -441,7 +526,7 @@
       width: 15px;
     }
     .tools select {
-      max-width: 160px;
+      max-width: min(75%, 290px);
       padding: 5px 2px;
       border-radius: 6px;
     }
@@ -546,6 +631,201 @@
         padding-bottom: 12px;
       }
     }
+    #openDevin {
+      margin: 3px 10px 14px;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      gap: 10px;
+    }
+    #openDevin svg {
+      color: #8cbbf6;
+    }
+    #shell.devin #openDevin {
+      background: #ffffff15;
+    }
+    #shell.devin nav .active {
+      background: none;
+    }
+    #shell.devin #main,
+    #shell.devin #worker {
+      display: none;
+    }
+    #devin header .sub {
+      margin-left: auto;
+    }
+    .sessionLayout {
+      display: grid;
+      grid-template-columns: minmax(292px, 42%) minmax(0, 1fr);
+      min-height: 0;
+      flex: 1;
+    }
+    .sessionList {
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 0;
+      border-right: 1px solid var(--rule);
+      min-height: 0;
+      min-width: 0;
+    }
+    .sessionFilter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      min-width: 0;
+      margin-bottom: 12px;
+    }
+    #devinOrg {
+      min-width: 0;
+      text-overflow: ellipsis;
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      padding: 6px 4px;
+      flex: 1;
+      color: var(--text);
+      background: #212124;
+    }
+    .searchBox {
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 15px;
+      background: #222225;
+    }
+    .searchBox:focus-within {
+      border-color: #777180;
+    }
+    #devinSearch {
+      flex: 1;
+      min-width: 0;
+      outline: 0;
+      color: var(--text);
+    }
+    #sessionRows {
+      overflow: auto;
+      flex: 1;
+      scrollbar-width: thin;
+      padding-bottom: 10px;
+    }
+    .sessionItem {
+      display: block;
+      width: 100%;
+      padding: 13px 12px;
+      text-align: left;
+      margin-bottom: 3px;
+    }
+    .sessionItem[aria-current="true"] {
+      background: #ffffff12;
+    }
+    .sessionItem .row {
+      margin-top: 5px;
+      gap: 7px;
+    }
+    .sessionItem .sub {
+      font-size: 12px;
+    }
+    .sessionItem time {
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .sessionItem .repo {
+      margin-top: 3px;
+    }
+    #sessionCount {
+      margin: 0 10px 8px;
+    }
+    #moreSessions {
+      margin: 8px auto;
+      display: flex;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    #sessionDetail {
+      padding: clamp(20px, 3vw, 44px);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      overflow-wrap: anywhere;
+    }
+    #sessionDetail .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .excerpt {
+      max-height: 32dvh;
+      overflow: auto;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      font-size: 14px;
+      padding: 13px;
+      background: var(--rail);
+      border-radius: 10px;
+    }
+    #sessionDetail h1 {
+      line-height: 1.34;
+      letter-spacing: -0.45px;
+      font-size: 23px;
+    }
+    #sessionDetail dl {
+      margin: 22px 0;
+    }
+    #sessionDetail dt {
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+    #sessionDetail dd {
+      margin: 5px 0 16px;
+    }
+    #sessionDetail .row {
+      gap: 5px;
+      justify-content: space-between;
+    }
+    #sessionDetail code {
+      font:
+        13px/1.65 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+    }
+    #sessionDetail button {
+      color: var(--muted);
+      font-size: 12px;
+      flex: none;
+    }
+    #sessionDetail .primary {
+      align-self: flex-start;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .returnList {
+      display: none;
+    }
+    @media (max-width: 760px) {
+      .sessionLayout {
+        display: block;
+      }
+      .sessionList,
+      #sessionDetail {
+        height: 100%;
+        border: 0;
+      }
+      .sessionLayout:not(.detail) #sessionDetail,
+      .sessionLayout.detail .sessionList {
+        display: none;
+      }
+      .returnList {
+        display: flex;
+        align-self: flex-start;
+        padding: 0;
+        margin-bottom: 24px;
+      }
+    }
   </style>
   <div id="shell">
     <button id="shade" aria-label="Close navigation"></button>
@@ -559,6 +839,9 @@
           <i data-icon="plus"></i>
         </button>
       </header>
+      <button id="openDevin" aria-pressed="false">
+        <i data-icon="devin"></i>Devin Cloud
+      </button>
       <div class="eyebrow">Projects</div>
       <nav id="projects" aria-label="Project navigation"></nav>
       <div class="error" role="status" id="network"></div>
@@ -569,6 +852,57 @@
     </aside>
     <section id="main"></section>
     <section id="worker" hidden></section>
+    <section id="devin" hidden aria-label="Devin Cloud">
+      <header>
+        <button
+          id="devinMenu"
+          title="Toggle projects"
+          aria-label="Toggle projects"
+        >
+          <i data-icon="panel"></i>
+        </button>
+        <h2 class="cut">Devin Cloud</h2>
+        <span class="sub">Read only</span>
+        <button
+          id="refreshSessions"
+          title="Refresh sessions"
+          aria-label="Refresh sessions"
+        >
+          <i data-icon="refresh"></i>
+        </button>
+        <button
+          id="leaveDevin"
+          title="Return to project"
+          aria-label="Return to project"
+        >
+          <i data-icon="close"></i>
+        </button>
+      </header>
+      <div class="sessionLayout" id="sessionLayout">
+        <div class="sessionList">
+          <div class="sessionFilter">
+            <span>Organization</span>
+            <select id="devinOrg" aria-label="Devin organization">
+              <option value="">All visible</option>
+            </select>
+          </div>
+          <div class="sessionFilter searchBox">
+            <i data-icon="search"></i>
+            <input
+              type="search"
+              id="devinSearch"
+              aria-label="Search loaded sessions"
+              placeholder="Search loaded sessions"
+            />
+          </div>
+          <div id="sessionCount" role="status" class="sub"></div>
+          <div id="devinError" role="alert" class="error"></div>
+          <div id="sessionRows"></div>
+          <button id="moreSessions" hidden>Load more</button>
+        </div>
+        <div id="sessionDetail"></div>
+      </div>
+    </section>
   </div>
   <dialog id="create">
     <form id="creation">
@@ -597,6 +931,19 @@
       </div>
     </form>
   </dialog>
+  <dialog id="rules" aria-labelledby="rulesTitle">
+    <form id="ruleForm">
+      <h1 id="rulesTitle"><i data-icon="rules"></i>Run rules</h1>
+      <p id="rulesScope"></p>
+      <div id="ruleFields"></div>
+      <div class="error" id="ruleError" role="alert"></div>
+      <div class="row actions">
+        <button type="button" id="resetRules">Reset defaults</button>
+        <button type="button" id="cancelRules">Cancel</button>
+        <button class="primary" id="saveRules">Save rules</button>
+      </div>
+    </form>
+  </dialog>
   <template id="pane">
     <header>
       <button class="nav"></button>
@@ -604,6 +951,9 @@
         <h2 class="cut"></h2>
         <div class="sub cut"></div>
       </div>
+      <button class="rulesButton" aria-label="Run rules" title="Run rules">
+        <i data-icon="rules"></i><span>Run rules</span>
+      </button>
       <a hidden title="Open in T3 Code" aria-label="Open in T3 Code"
         ><i data-icon="external"></i
       ></a>
@@ -619,11 +969,7 @@
         <div class="tools">
           <i data-icon="branch"></i
           ><select aria-label="Project provider">
-            <option value="auto">Auto route</option>
-            <option value="codex">Codex · GPT-6.2 Sol</option>
-            <option value="claude">Claude · Sonnet</option>
-            <option value="antigravity">Antigravity · Gemini 4 Neon</option>
-            <option value="devin">Devin · Adaptive</option></select
+            <option value="auto">Auto route</option></select
           ><span class="cut"></span
           ><button class="send" title="Send message" aria-label="Send message">
             <i data-icon="send"></i>
@@ -636,6 +982,15 @@
     "use strict";
     const $ = (id) => document.getElementById(id);
     const paths = {
+      devin:
+        "M4 12a8 8 0 1 1 16 0v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M8 13v2m8-2v2",
+      search: "M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M16 16l5 5",
+      refresh: "M20 4v6h-6 M20 10a8 8 0 1 0-1.3 7",
+      close: "M6 6l12 12M6 18L18 6",
+      copy: "M9 9h11v12H9z M5 15H3V3h11v2",
+      check: "M4 12l5 5L20 6",
+      rules:
+        "M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
       cloud:
         "M6 18a4 4 0 0 1-1-7.9A6 6 0 0 1 16.6 9a4.6 4.6 0 1 1 1 9H6Z M8 14l4-4 4 4",
       boat: "M3 16h18l-4 4H7z M12 3v10H4z M15 6l5 7h-5z",
@@ -688,7 +1043,9 @@
         method: body ? "POST" : "GET",
         body: body ? JSON.stringify(body) : undefined,
         cache: "no-store",
-        signal: AbortSignal.timeout(body ? 120000 : 15000),
+        signal: AbortSignal.timeout(
+          body ? 120000 : url.startsWith("/api/devin") ? 32000 : 15000,
+        ),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data || data.error)
@@ -698,6 +1055,7 @@
       return data;
     }
     function choose(project, id = "") {
+      showDevin(false);
       selected = project;
       child = id;
       if (drawer.matches) shell.classList.add("fold");
@@ -710,6 +1068,7 @@
         ["devin", "Devin"],
         ["claude", "Claude Code"],
         ["claudecode", "Claude Code"],
+        ["claudeagent", "Claude Code"],
         ["antigravity", "Antigravity"],
         ["googleantigravity", "Antigravity"],
         ["codex", "Codex"],
@@ -718,7 +1077,7 @@
       return labels.get(name.toLowerCase().replace(/[ _-]/g, "")) || name;
     }
     function status(value) {
-      return /active|running|working|streaming/i.test(value)
+      return /^(active|running|working|streaming)$/i.test(value)
         ? "running"
         : /fail|error/i.test(value)
           ? "failed"
@@ -773,6 +1132,255 @@
       }
       nav.scrollTop = scroll;
     }
+    const devin = $("devin"),
+      org = $("devinOrg"),
+      search = $("devinSearch");
+    const sessionRows = $("sessionRows"),
+      sessionDetail = $("sessionDetail");
+    let sessions = [],
+      sessionId,
+      cursor,
+      fetching = false,
+      fetched = false;
+
+    function showDevin(open) {
+      devin.hidden = !open;
+      shell.classList.toggle("devin", open);
+      $("openDevin").setAttribute("aria-pressed", String(open));
+      if (drawer.matches) shell.classList.add("fold");
+      document.title =
+        (open
+          ? "Devin Cloud"
+          : projects.find((p) => p.id === selected)?.name || "Projects") +
+        " · Cloudcloud";
+      if (open && !fetched && !fetching) loadSessions();
+    }
+    $("devinMenu").onclick = () => shell.classList.toggle("fold");
+    $("openDevin").onclick = () => showDevin(true);
+    $("leaveDevin").onclick = () => showDevin(false);
+    $("moreSessions").onclick = () => loadSessions(true);
+    $("refreshSessions").onclick = () => loadSessions();
+    org.onchange = () => {
+      sessions = [];
+      cursor = sessionId = null;
+      search.value = "";
+      $("sessionLayout").classList.remove("detail");
+      loadSessions();
+    };
+    search.oninput = () => {
+      sessionRows.scrollTop = 0;
+      renderSessions();
+    };
+    function sessionURL(link) {
+      try {
+        const url = new URL(link);
+        if (
+          url.origin === "https://app.devin.ai" &&
+          !url.username &&
+          !url.password &&
+          /^\/sessions\/[a-z0-9_-]+\/?$/i.test(url.pathname)
+        )
+          return url.origin + url.pathname;
+      } catch {}
+      return null;
+    }
+    function sessionDate(value, detailed = false) {
+      const date = new Date(value);
+      if (!value || !Number.isFinite(date.getTime())) return "Unknown";
+      return date.toLocaleString(
+        undefined,
+        detailed
+          ? { dateStyle: "medium", timeStyle: "short" }
+          : { month: "short", day: "numeric" },
+      );
+    }
+    function statusLabel(value) {
+      const label = String(value || "Unknown")
+        .replace(/^session_status_/i, "")
+        .replaceAll("_", " ")
+        .toLowerCase();
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+    async function previewExcerpt(session, box) {
+      box.textContent = "Loading message preview…";
+      const params = new URLSearchParams({
+        org: session.org,
+        id: session.id,
+        cursor: session.pageCursor,
+      });
+      try {
+        session.preview ??= api("/api/devin/excerpt?" + params);
+        const data = await session.preview;
+        if (data.org !== session.org || data.id !== session.id)
+          throw Error("Session changed. Refresh and try again.");
+        box.textContent =
+          data.excerpt?.trim() || "No message preview available.";
+      } catch (err) {
+        session.preview = null;
+        box.textContent = err.message;
+      }
+    }
+    function inspect(session, requested = false) {
+      sessionDetail.replaceChildren();
+      if (!session) {
+        const note = el("div", "hero");
+        note.append(
+          icon("devin"),
+          el("h2", "", "Session details"),
+          el("p", "", "Choose a session to see its status and repositories."),
+        );
+        sessionDetail.append(note);
+        $("sessionLayout").classList.remove("detail");
+        return;
+      }
+      const back = el("button", "returnList", "Sessions");
+      back.prepend(icon("back"));
+      back.onclick = () => $("sessionLayout").classList.remove("detail");
+      const badge = el("div", "badge", statusLabel(session.status));
+      badge.prepend(el("span", "dot " + status(session.status)));
+      const details = el("dl");
+      function field(label, value) {
+        const dd = el("dd");
+        dd.append(value);
+        details.append(el("dt", "", label), dd);
+      }
+      const excerpt = el("div", "excerpt");
+      excerpt.tabIndex = 0;
+      if (requested || session.preview) previewExcerpt(session, excerpt);
+      else {
+        const load = el("button", "", "Load message preview");
+        load.onclick = () => previewExcerpt(session, excerpt);
+        excerpt.append(load);
+      }
+      field("Message preview", excerpt);
+      const repos = el("div");
+      for (const repo of session.repos || []) repos.append(el("div", "", repo));
+      field("Repositories", repos.childElementCount ? repos : "None listed");
+      field("Last updated", sessionDate(session.updatedAt, true));
+      field("Organization", session.org || "Unknown");
+      const identity = el("div", "row");
+      identity.append(el("code", "", session.id));
+      if (navigator.clipboard) {
+        const copy = el("button");
+        copy.title = "Copy session ID";
+        copy.setAttribute("aria-label", copy.title);
+        copy.append(icon("copy"));
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(session.id);
+            copy.replaceChildren(icon("check"), "Copied");
+          } catch {
+            copy.textContent = "Copy failed";
+          }
+          setTimeout(() => copy.replaceChildren(icon("copy")), 1800);
+        };
+        identity.append(copy);
+      }
+      field("Session ID", identity);
+      sessionDetail.append(
+        back,
+        badge,
+        el("h1", "", session.title || "Untitled session"),
+        details,
+      );
+      const href = sessionURL(session.link);
+      if (href) {
+        const link = el("a", "primary", "Open in Devin");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(icon("external"));
+        sessionDetail.append(link);
+      }
+      sessionDetail.scrollTop = 0;
+    }
+    function renderSessions() {
+      const q = search.value.trim().toLowerCase();
+      const matches = sessions.filter((s) =>
+        [s.title, s.id, s.status, ...(s.repos || [])]
+          .join(" ")
+          .toLowerCase()
+          .includes(q),
+      );
+      const active = matches.find((s) => s.id === sessionId) || matches[0];
+      sessionId = active?.id;
+      const buttons = matches.map((session) => {
+        const button = el("button", "sessionItem");
+        button.setAttribute("aria-current", String(session.id === sessionId));
+        const title = el("div", "cut", session.title || "Untitled session");
+        title.title = title.textContent;
+        const row = el("div", "row sub");
+        row.append(
+          el("span", "dot " + status(session.status)),
+          el("span", "cut", statusLabel(session.status)),
+          el("time", "", sessionDate(session.updatedAt)),
+        );
+        button.append(title, row);
+        if (session.repos?.length)
+          button.append(el("div", "cut sub repo", session.repos.join(" · ")));
+        button.onclick = () => {
+          sessionId = session.id;
+          sessionRows
+            .querySelector("[aria-current=true]")
+            ?.setAttribute("aria-current", "false");
+          button.setAttribute("aria-current", "true");
+          inspect(session, true);
+          $("sessionLayout").classList.add("detail");
+        };
+        return button;
+      });
+      const offset = sessionRows.scrollTop;
+      sessionRows.replaceChildren(...buttons);
+      sessionRows.scrollTop = offset;
+      $("sessionCount").textContent = fetching
+        ? "Loading sessions…"
+        : q
+          ? matches.length + " of " + sessions.length + " loaded"
+          : sessions.length === 1
+            ? "1 session loaded"
+            : sessions.length + " sessions loaded";
+      $("moreSessions").hidden = !cursor;
+      inspect(active);
+    }
+    async function loadSessions(append = false) {
+      if (fetching) return;
+      fetching =
+        org.disabled =
+        $("refreshSessions").disabled =
+        $("moreSessions").disabled =
+          true;
+      $("devinError").textContent = "";
+      renderSessions();
+      try {
+        const pageCursor = append ? cursor : "";
+        const data = await api(
+          "/api/devin?" +
+            new URLSearchParams({ org: org.value, cursor: pageCursor }),
+        );
+        const selectedOrg = org.value;
+        const known = new Set([...org.options].map((o) => o.value));
+        for (const id of data.orgs)
+          if (!known.has(id)) org.add(new Option(id, id));
+        org.value = selectedOrg;
+        const byId = new Map((append ? sessions : []).map((s) => [s.id, s]));
+        for (const session of data.sessions)
+          byId.set(session.id, { ...session, pageCursor });
+        sessions = [...byId.values()];
+        cursor = data.nextCursor;
+        fetched = true;
+        if (!append) sessionRows.scrollTop = 0;
+      } catch (err) {
+        $("devinError").textContent = err.message;
+      } finally {
+        fetching =
+          org.disabled =
+          $("refreshSessions").disabled =
+          $("moreSessions").disabled =
+            false;
+        renderSessions();
+      }
+    }
+
     function newProject() {
       $("create").showModal();
     }
@@ -797,6 +1405,7 @@
         });
         form.reset();
         $("create").close();
+        showDevin(false);
         selected = id;
         child = "";
         stateVersion = "";
@@ -910,6 +1519,131 @@
       }
       return node;
     }
+    const categories = [
+      ["default", "Default"],
+      ["design", "Design"],
+      ["infra", "Infrastructure"],
+      ["backend", "Backend"],
+      ["verification", "Verification"],
+      ["optimization", "Optimization"],
+    ];
+    const readRules = (project) =>
+      api("/api/rules?" + new URLSearchParams({ project }));
+    function presetOptions(presets) {
+      return presets.map((preset) => {
+        const option = new Option(preset.label || preset.model, preset.id);
+        option.title = [
+          providerName(preset.provider),
+          preset.model,
+          preset.effort,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        return option;
+      });
+    }
+    const dialog = $("rules"),
+      fields = $("ruleFields"),
+      save = $("saveRules"),
+      reset = $("resetRules");
+    let ruleSession;
+    $("cancelRules").onclick = () => dialog.close();
+    dialog.oncancel = (event) => {
+      if (ruleSession?.saving) event.preventDefault();
+    };
+    async function openRules(project, thread) {
+      const session = (ruleSession = {
+        project: project.id,
+        thread: thread?.id,
+      });
+      $("rulesScope").textContent =
+        project.name + " · Choose which preset handles each kind of work.";
+      $("ruleError").textContent = "";
+      fields.replaceChildren(el("p", "sub", "Loading presets…"));
+      save.disabled = reset.disabled = true;
+      dialog.showModal();
+      try {
+        const { rules, defaults, presets } = await readRules(project.id);
+        if (ruleSession !== session || !dialog.open) return;
+        session.rules = rules;
+        fields.replaceChildren();
+        function field(name, title, value, override = false) {
+          const row = el("label", override ? "override" : "");
+          const caption = el("span", "cut", title);
+          if (override) {
+            caption.append(el("span", "sub cut", thread.title));
+            caption.title = thread.title;
+          }
+          const select = el("select");
+          select.name = name;
+          if (override) select.add(new Option("Inherit project rules", ""));
+          select.append(...presetOptions(presets));
+          select.value = value;
+          if (select.selectedIndex < 0) {
+            const missing = new Option("Unavailable · " + value, value);
+            missing.selected = true;
+            select.add(missing);
+          }
+          row.append(caption, select);
+          fields.append(row);
+        }
+        if (thread)
+          field(
+            "override",
+            "This thread",
+            rules.threads?.[thread.id] || "",
+            true,
+          );
+        fields.append(el("div", "sub", "Project rules"));
+        for (const [name, label] of categories) field(name, label, rules[name]);
+        reset.onclick = () => {
+          for (const [name] of categories)
+            $("ruleForm").elements.namedItem(name).value = defaults[name];
+          if (thread) $("ruleForm").elements.namedItem("override").value = "";
+        };
+        session.ready = true;
+        save.disabled = reset.disabled = false;
+      } catch (err) {
+        if (ruleSession !== session) return;
+        fields.replaceChildren();
+        $("ruleError").textContent = err.message;
+      }
+    }
+    $("ruleForm").onsubmit = async (event) => {
+      event.preventDefault();
+      const session = ruleSession;
+      if (!session?.ready || session.saving) return;
+      const values = new FormData(event.currentTarget);
+      const threads = new Map(Object.entries(session.rules.threads || {}));
+      if (session.thread) {
+        if (values.get("override"))
+          threads.set(session.thread, values.get("override"));
+        else threads.delete(session.thread);
+      }
+      const rules = { ...session.rules, threads: Object.fromEntries(threads) };
+      for (const [name] of categories) rules[name] = values.get(name);
+      $("ruleError").textContent = "";
+      const busy = (value) => {
+        session.saving =
+          save.disabled =
+          reset.disabled =
+          $("cancelRules").disabled =
+            value;
+        save.textContent = value ? "Saving…" : "Save rules";
+        fields
+          .querySelectorAll("select")
+          .forEach((select) => (select.disabled = value));
+      };
+      busy(true);
+      try {
+        await api("/api/rules", { project: session.project, rules });
+        dialog.close();
+      } catch (err) {
+        $("ruleError").textContent = err.message;
+      } finally {
+        busy(false);
+      }
+    };
     function makePane(worker) {
       const root = $(worker ? "worker" : "main");
       root.append($("pane").content.cloneNode(true));
@@ -934,7 +1668,30 @@
       nav.setAttribute("aria-label", nav.title);
       nav.onclick = () =>
         worker ? choose(selected) : shell.classList.toggle("fold");
+      const rulesButton = get(".rulesButton");
+      rulesButton.onclick = () => {
+        openRules(current, worker ? thread : null);
+        if (!worker && provider.disabled) loadPresets(project, key);
+      };
       provider.hidden = worker;
+      async function loadPresets(projectID, activeKey) {
+        provider.replaceChildren(new Option("Auto route", "auto"));
+        provider.disabled = true;
+        provider.title = "Loading presets…";
+        try {
+          const { presets } = await readRules(projectID);
+          if (key !== activeKey) return;
+          provider.append(...presetOptions(presets));
+          const previous = providers.get(key);
+          if (previous && presets.some((p) => p.id === previous))
+            provider.value = previous;
+          provider.title = "Choose a worker preset";
+          provider.disabled = false;
+        } catch {
+          if (key === activeKey)
+            provider.title = "Presets unavailable. Open Run rules to retry.";
+        }
+      }
       provider.onchange = () => providers.set(key, provider.value);
       box.placeholder = worker
         ? "Steer this thread…"
@@ -1043,7 +1800,7 @@
         current = p;
         thread = t;
         root.hidden = worker && !t;
-        form.hidden = !nextID;
+        form.hidden = rulesButton.hidden = !nextID;
         get("h2").textContent = worker
           ? t?.title || "Thread"
           : p?.name || "Projects";
@@ -1066,7 +1823,7 @@
           project = p?.id;
           signature = "";
           box.value = drafts.get(key) || "";
-          provider.value = providers.get(key) || "auto";
+          if (!worker && nextID) loadPresets(project, key);
           resize();
           stream.replaceChildren();
           hero.hidden = true;
@@ -1149,7 +1906,8 @@
         requestAnimationFrame(() => {
           feed.scrollTop = feed.scrollHeight;
         });
-      document.title = (p?.name || "Projects") + " · Cloudcloud";
+      if ($("devin").hidden)
+        document.title = (p?.name || "Projects") + " · Cloudcloud";
       sidebar();
       main.show(
         p,

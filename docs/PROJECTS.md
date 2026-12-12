@@ -5,7 +5,7 @@ Projects is a Mac companion to T3 Code. It uses a SwiftUI window with WebKit and
 ## First run
 
 1. Install Node 22.12 or newer, Xcode, T3 Code desktop with its CLI at ~/.t3/bin/t3, and the signed-in Boat CLI. Check your personal plan limits. The first workspace command can start a billable small VM.
-2. Sign in to Codex in T3. This build uses the codex instance and gpt-6.2-sol for the lead. Worker presets assume Claude Sonnet, Gemini 4 Neon, Codex and Devin Adaptive are available in T3. Configure Devin as a local ACP provider with the command `devin acp`. Provider access and plan limits are separate. Test your provider configuration in T3 first.
+2. Sign in to Codex in T3. New project leads use Codex gpt-6.3-astra with Medium effort. Existing leads keep their original model. Check the signed-in provider catalog in T3 before using the presets. Configure Devin as a local ACP provider with the command `devin acp`. Provider access and plan limits are separate. Test your provider configuration in T3 first.
 3. From this checkout run `./script/build-projects.sh`. The locally signed app in dist records your Node path at build time. Rebuild if the path changes. Alternatively use `npm run projects` and open http://127.0.0.1:4329 in a browser. Run one interface at a time.
 4. Select **+**, give the project a name and describe the goal and conventions. Creating a project starts a real T3 lead turn. Keep secrets out of the brief. A fresh project starts with an empty directory. No repository is automatically uploaded.
 
@@ -14,6 +14,23 @@ Projects is a Mac companion to T3 Code. It uses a SwiftUI window with WebKit and
 Start with a request such as “Create a small Node module that converts inches to centimeters and test it.” Then try “Run those tests again with decimal inputs.” Click the linked thread to inspect its work or steer it directly. Use the arrow in a pane header to open T3 for permissions, detailed activity, provider settings and native thread controls.
 
 The center pane persists as the project lead. A local router sends matched follow-ups directly to the owning T3 child. T3 wakes the lead on completion. New requests, ambiguous ownership, questions and provider changes go to the lead with routing guidance. The lead decides what to delegate and may ask for clarification. The selector requests a worker preset. Check the actual provider and model in the worker header. Switching providers can create another T3 child under the same lead. The selector does not change the lead model. Provider compliance with instructions is not guaranteed.
+
+## Run rules
+
+Open **Run rules** in a project header to choose worker presets. Open it in a child header to set **This thread** or restore inheritance. Settings are local to the project. The composer selects the model for an assignment. A saved thread override takes precedence over the category preset. A plain follow-up normally keeps the current worker. When a selected target differs, the lead is asked to hand off to another child. The original child's provider does not change.
+
+| Work | Initial worker |
+| --- | --- |
+| Default, infrastructure, backend | Codex · Astra 6.3 Medium |
+| Design | Claude · Opus 5.5 XHigh |
+| Verification and review | Claude · Fable 5.2 Medium |
+| Optimization | Antigravity · Gemini 4 Neon |
+
+The selector offers predefined targets, not a live entitlement check. The app passes T3 provider IDs, model slugs and effort options to the lead for native delegation. It asks the lead to report unavailable targets. These instructions cannot enforce every delegation or guarantee a provider honors its requested effort. Automatic routing uses the Projects composer. Direct T3 messages bypass this local router.
+
+## Devin Cloud
+
+Open **Devin Cloud** to load visible sessions using your signed-in Devin CLI. Filter by organization, search loaded titles and repositories, or select a session for details and a message preview. **Open in Devin** opens the full session externally. The inspector only uses ACP initialization and session listing. It does not prompt, resume or start a session. Previews are excerpts and may be empty. T3's Devin workers remain in their own project threads.
 
 ## Storage and limits
 

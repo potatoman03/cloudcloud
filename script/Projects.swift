@@ -31,7 +31,11 @@ struct ProjectsView: NSViewRepresentable {
           decisionHandler(.allow)
           return
         }
-        if url.scheme == "t3code", url.host == "threads", action.navigationType == .linkActivated {
+        let thread = url.scheme == "t3code" && url.host == "threads"
+        let session = url.scheme == "https" && url.host == "app.devin.ai" &&
+          url.user == nil && url.password == nil && url.port == nil &&
+          url.path.range(of: #"^/sessions/[a-zA-Z0-9-]+$"#, options: .regularExpression) != nil
+        if action.navigationType == .linkActivated && (thread || session) {
           NSWorkspace.shared.open(url)
         }
       }

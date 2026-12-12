@@ -1,52 +1,66 @@
 import { route } from "../router.mjs";
-
+import { defaults, selection, instruction } from "./rules.mjs";
 export function dispatch({
   projectId,
   text,
   provider = "auto",
   children,
   recentThreadId,
+  rules = defaults,
+  threadId,
 }) {
-  const plan = route({ projectId, text, threads: children, recentThreadId });
+  const plan = route({
+    projectId,
+    text,
+    threads: children,
+    recentThreadId,
+    threadId,
+  });
   const owner = children.find(
     (c) => c.projectId === projectId && c.id === plan.threadId,
   );
-  const choice = provider === "auto" ? plan.provider : provider;
-  const canonical = {
-    claudeAgent: "claude",
-    acpRegistry_devin: "devin",
-    agy: "antigravity",
-  };
-  const normalize = (name) =>
-    Object.hasOwn(canonical, name) ? canonical[name] : name;
-  if (
+  const explicit =
+    plan.reason.startsWith("Requested provider") || (!owner && plan.provider)
+      ? plan.provider
+      : null;
+  const { type, model, force } = selection({
+    rules,
+    provider,
+    owner,
+    text,
+    explicit,
+  });
+  const pinned = owner && rules.threads[owner.id];
+  const same =
+    owner?.provider === model.provider && owner?.model === model.model;
+  const direct = threadId && !pinned && provider === "auto";
+  const reuse =
     owner &&
+    (direct ||
+      !force ||
+      same ||
+      (owner.provider === model.provider &&
+        !owner.model &&
+        provider === "devin"));
+  if (
+    reuse &&
     ["continue", "steer"].includes(plan.action) &&
-    (!choice || normalize(choice) === normalize(owner.provider)) &&
-    !/^(stop|cancel|abort)\b/i.test(text.trim())
+    !/^\s*(stop|cancel|abort)\b/i.test(text)
   ) {
     return { target: owner.id, prompt: text, reason: plan.reason };
   }
   const hint =
     plan.action === "inspect"
-      ? "resolve ambiguity before edits"
-      : plan.action + " " + (plan.threadId || "");
-  const models = {
-    codex: "Codex gpt-6.2-sol",
-    claude: "Claude Code sonnet",
-    antigravity: "Antigravity gemini-4-neon",
-    devin: "Devin adaptive",
-    auto: "auto",
-  };
+      ? "Resolve ambiguity before edits"
+      : owner && !reuse
+        ? "Handoff from " +
+          owner.id +
+          " to a new child. Read that thread for context and preserve its task and history"
+        : plan.action + " " + (plan.threadId || "");
   return {
     target: null,
-    prompt:
-      "[Project route: advisory " +
-      hint +
-      "; verify against history. Worker choice: " +
-      models[provider] +
-      "]\n" +
-      text,
+    prompt: instruction(rules, model, type, hint) + text,
     reason: plan.reason,
+    model,
   };
 }

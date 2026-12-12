@@ -7,7 +7,7 @@ mkdir -p "$contents/MacOS" "$contents/Resources/boat"
 swiftc -parse-as-library script/Projects.swift -o "$contents/MacOS/Projects"
 printf '%s' "$(command -v node)" > "$contents/Resources/node-path"
 cp router.mjs "$contents/Resources/"
-cp boat/{AGENTS.md,boat.mjs,dispatch.mjs,projects.html,projects.mjs,run,t3.json} "$contents/Resources/boat/"
+cp boat/{AGENTS.md,boat.mjs,dispatch.mjs,devin.mjs,rules.mjs,projects.html,projects.mjs,run,t3.json} "$contents/Resources/boat/"
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

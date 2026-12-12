@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import {
   appendFileSync,
+  renameSync,
   mkdirSync,
   copyFileSync,
   writeFileSync,
@@ -11,13 +12,15 @@ import {
   readdirSync,
   existsSync,
 } from "node:fs";
+import { defaults, presets, byId, validateRules } from "./rules.mjs";
 import { dispatch } from "./dispatch.mjs";
 
 process.umask(0o077);
 const root = homedir() + "/.cloudcloud/projects",
   t3 = homedir() + "/.t3/bin/t3";
 const here = import.meta.dirname,
-  host = "127.0.0.1:4329";
+  port = Number(process.env.CLOUDCLOUD_PORT || 4329),
+  host = "127.0.0.1:" + port;
 mkdirSync(root, { recursive: true });
 const call = (file, args, input = "") =>
   new Promise((resolve, reject) => {
@@ -100,7 +103,9 @@ async function create({ name, brief = "" }) {
       "--provider",
       "codex",
       "--model",
-      "gpt-6.2-sol",
+      "gpt-6.3-astra",
+      "--option",
+      "reasoningEffort=medium",
       "--title",
       name + " · Project lead",
       path,
@@ -187,6 +192,17 @@ function events(p) {
     : [];
 }
 async function api(url, body) {
+  if (url.pathname === "/api/devin" || url.pathname === "/api/devin/excerpt") {
+    const { devinList, devinExcerpt } = await import("./devin.mjs");
+    const {
+      org = "",
+      cursor = "",
+      id = "",
+    } = Object.fromEntries(url.searchParams);
+    return url.pathname === "/api/devin"
+      ? devinList(org, cursor)
+      : devinExcerpt(org, id, cursor);
+  }
   const projects = all();
   if (url.pathname === "/api/create") return create(body);
   if (url.pathname === "/api/state")
@@ -216,7 +232,23 @@ async function api(url, body) {
   } = body || Object.fromEntries(url.searchParams);
   const p = projects.find((p) => p.id === project);
   validate(p, "Unknown project");
+  const file = root + "/" + p.id + ".rules";
+  const rules = existsSync(file)
+    ? JSON.parse(readFileSync(file, "utf8"))
+    : defaults;
+  if (url.pathname === "/api/rules" && !body)
+    return { rules, presets, defaults };
   const threads = await list(p);
+  if (url.pathname === "/api/rules") {
+    validateRules(
+      body.rules,
+      threads.filter((t) => t.parentId === p.mainId),
+      rules.threads,
+    );
+    writeFileSync(file + ".tmp", JSON.stringify(body.rules));
+    renameSync(file + ".tmp", file);
+    return { ok: true };
+  }
   validate(
     threads.some((t) => t.id === id),
     "Thread unavailable in this project",
@@ -269,25 +301,26 @@ async function api(url, body) {
       text.trim() &&
       text.length <= 32000,
   );
-  validate(
-    ["auto", "codex", "claude", "devin", "antigravity"].includes(provider),
-  );
+  validate(provider === "auto" || byId(provider));
   let target = id,
     prompt = text,
     event;
-  if (id === p.mainId) {
+  if (id === p.mainId || rules.threads[id]) {
     const children = threads
-      .filter((t) => t.parentId === id)
+      .filter((t) => t.parentId === p.mainId)
       .map((t) => ({ ...t, projectId: p.id }));
-    const lead = await view(id);
+    const lead = await view(p.mainId);
     const plan = dispatch({
       projectId: p.id,
       text,
       provider,
       children,
       recentThreadId: children[0]?.id,
+      rules,
+      threadId: id === p.mainId ? undefined : id,
     });
-    if (plan.target) {
+    target = plan.target || p.mainId;
+    if (plan.target && id === p.mainId) {
       target = plan.target;
       event = {
         after: lead.messages.at(-1)?.runId,
@@ -346,7 +379,10 @@ if (process.argv[2] === "adopt") {
       }
       validate(req.headers["x-projects"] === "1");
       let body;
-      if (["/api/create", "/api/send"].includes(url.pathname)) {
+      if (
+        ["/api/create", "/api/send"].includes(url.pathname) ||
+        (url.pathname === "/api/rules" && req.method === "POST")
+      ) {
         validate(
           req.method === "POST" && req.headers.origin === "http://" + host,
         );
@@ -364,5 +400,5 @@ if (process.argv[2] === "adopt") {
       res.statusCode = 400;
       res.end(JSON.stringify({ error: e.message.slice(0, 180) }));
     }
-  }).listen(4329, "127.0.0.1", () => console.log("Projects at http://" + host));
+  }).listen(port, "127.0.0.1", () => console.log("Projects at http://" + host));
 }
